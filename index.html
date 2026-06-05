@@ -79,7 +79,6 @@ body::after {
   pointer-events:none; z-index:0;
 }
 
-/* ── app shell ── */
 .app {
   position:relative; z-index:1;
   min-height:100dvh;
@@ -89,7 +88,6 @@ body::after {
   max-width:2200px; margin:0 auto; width:100%;
 }
 
-/* ── header ── */
 .header {
   display:grid;
   grid-template-columns:1fr auto auto;
@@ -113,7 +111,6 @@ h1.page-title .highlight { background:linear-gradient(135deg,var(--accent-bright
 .clock-chip { display:flex; align-items:center; gap:8px; padding:10px 16px; background:var(--surface-1); border:1px solid var(--border); border-radius:999px; font-family:var(--mono); font-size:18px; font-weight:500; color:var(--text-secondary); letter-spacing:.04em; }
 .clock-sep { animation:ticker-blink 1s step-end infinite; color:var(--accent); }
 
-/* ── controls ── */
 .controls {
   display:grid;
   grid-template-columns: minmax(240px,360px) auto auto 1fr;
@@ -152,14 +149,10 @@ select option { background:#0c1120; }
 .status-dot.loading { background:var(--amber); animation:pulse-dot .8s infinite; }
 .status-dot.error   { background:var(--red); }
 
-/* ── error / loading ── */
 .error-banner { display:none; background:rgba(242,107,107,0.08); border:1px solid rgba(242,107,107,0.3); border-radius:var(--r-md); padding:14px 18px; font-size:14px; color:#fca5a5; line-height:1.5; }
 .loading-screen { display:flex; align-items:center; justify-content:center; gap:14px; min-height:380px; background:var(--surface-1); border:1px solid var(--border); border-radius:var(--r-xl); color:var(--text-secondary); font-size:15px; font-weight:600; animation:fadeIn .3s ease; }
 .spinner { width:20px; height:20px; border:2.5px solid var(--border); border-top-color:var(--accent); border-radius:50%; animation:spin .75s linear infinite; }
 
-/* ══════════════════════════
-   TAB SYSTEM
-══════════════════════════ */
 .tab-bar {
   display:flex;
   gap:4px;
@@ -200,11 +193,9 @@ select option { background:#0c1120; }
 }
 .tab-btn.active .tab-dot { opacity:1; background:#fff; box-shadow:0 0 8px rgba(255,255,255,0.6); }
 
-/* tab panels */
 .tab-panel { display:none; flex-direction:column; gap:clamp(12px,1.2vw,18px); }
 .tab-panel.active { display:flex; animation:tab-slide .35s ease both; }
 
-/* ── KPI cards (shared) ── */
 .kpi-row { display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(10px,1vw,16px); }
 .kpi-card {
   background:var(--surface-1); border:1px solid var(--border); border-radius:var(--r-lg);
@@ -238,7 +229,6 @@ select option { background:#0c1120; }
 .kpi-value.teal   { color:#2dd4bf; }
 .kpi-note { font-size:12px; color:var(--text-muted); margin-top:8px; line-height:1.4; }
 
-/* ── panels ── */
 .panel {
   background:var(--surface-1); border:1px solid var(--border); border-radius:var(--r-lg);
   padding:clamp(16px,1.2vw,22px); position:relative; overflow:hidden;
@@ -251,7 +241,6 @@ select option { background:#0c1120; }
 .chart-wrap { height:clamp(260px,30vh,400px); width:100%; }
 .chart-wrap.sm { height:clamp(240px,26vh,360px); }
 
-/* ── stat list ── */
 .stat-list { display:flex; flex-direction:column; gap:10px; }
 .stat-item { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 14px; border-radius:var(--r-md); background:var(--surface-2); border:1px solid var(--border); border-left:3px solid var(--border); transition:border-color .2s,background .2s; cursor:default; }
 .stat-item:hover { background:var(--surface-3); }
@@ -263,11 +252,9 @@ select option { background:#0c1120; }
 .stat-name { font-size:13px; color:var(--text-secondary); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .stat-value { font-size:clamp(16px,1.4vw,22px); font-weight:800; color:var(--text-primary); font-family:var(--mono); letter-spacing:-0.02em; flex-shrink:0; }
 
-/* ── grids ── */
 .main-grid { display:grid; grid-template-columns:1fr 340px; gap:clamp(10px,1vw,16px); }
 .secondary-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(10px,1vw,16px); }
 
-/* ── donut layout ── */
 .donut-layout { display:grid; grid-template-columns:1fr 200px; gap:20px; align-items:center; height:100%; }
 .donut-canvas { position:relative; height:100%; }
 .donut-legend { display:flex; flex-direction:column; gap:8px; overflow:auto; }
@@ -279,10 +266,6 @@ select option { background:#0c1120; }
 .legend-pct { font-size:11px; color:var(--text-muted); font-family:var(--mono); }
 .legend-val { font-size:17px; font-weight:800; color:var(--text-primary); font-family:var(--mono); letter-spacing:-0.03em; flex-shrink:0; }
 
-/* ══════════════════════════
-   KPI TAB — extra components
-══════════════════════════ */
-/* section divider */
 .kpi-section-label {
   display:flex; align-items:center; gap:12px; margin-top:4px;
 }
@@ -295,17 +278,14 @@ select option { background:#0c1120; }
   background:linear-gradient(90deg, var(--border), transparent);
 }
 
-/* charts row 3-col */
 .charts-3col { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(10px,1vw,16px); }
 
-/* donut svg chart (no canvas) */
 .svg-donut-wrap { position:relative; width:min(100%,200px); aspect-ratio:1; margin:0 auto 14px; }
 .svg-donut-wrap svg { width:100%; height:100%; transform:rotate(-90deg); }
 .svg-donut-center { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; }
 .svg-donut-center .sdv { font-size:clamp(1.4rem,2.2vw,2rem); font-weight:800; line-height:1; color:var(--text-primary); }
 .svg-donut-center .sdl { font-size:11px; color:var(--text-muted); margin-top:5px; font-family:var(--mono); }
 
-/* horizontal bar */
 .hbar-list { display:flex; flex-direction:column; gap:10px; }
 .hbar-row { padding:11px 13px; border-radius:14px; background:var(--surface-2); border:1px solid var(--border); }
 .hbar-header { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:12px; margin-bottom:8px; }
@@ -314,14 +294,12 @@ select option { background:#0c1120; }
 .hbar-track { height:9px; background:rgba(255,255,255,0.06); border-radius:999px; overflow:hidden; }
 .hbar-fill { height:100%; border-radius:999px; transition:width 1s ease; }
 
-/* col chart */
 .col-chart { display:flex; align-items:flex-end; gap:14px; min-height:200px; padding-top:10px; }
 .col-item { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:7px; flex:1; }
 .col-bar { width:100%; max-width:80px; border-radius:10px 10px 4px 4px; min-height:8px; box-shadow:inset 0 1px 0 rgba(255,255,255,0.12); transition:height .8s cubic-bezier(.4,0,.2,1); }
 .col-val { font-size:12px; font-family:var(--mono); color:var(--text-primary); font-weight:700; }
 .col-lbl { font-size:11px; color:var(--text-muted); text-align:center; line-height:1.25; }
 
-/* table */
 .kpi-table-wrap { overflow-x:auto; border-radius:0 0 var(--r-lg) var(--r-lg); }
 .kpi-data-table { width:100%; min-width:960px; border-collapse:collapse; }
 .kpi-data-table thead th { padding:12px 14px; text-align:left; font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--text-muted); background:rgba(255,255,255,0.03); border-bottom:1px solid var(--border); cursor:pointer; user-select:none; white-space:nowrap; font-family:var(--mono); transition:color .2s; position:sticky; top:0; z-index:2; }
@@ -334,7 +312,6 @@ select option { background:#0c1120; }
 .sort-arr { margin-left:4px; opacity:.4; }
 .sorted .sort-arr { opacity:1; }
 
-/* filter bar */
 .filter-bar { display:flex; align-items:center; gap:8px; padding:12px 18px; border-bottom:1px solid var(--border); flex-wrap:wrap; background:rgba(255,255,255,0.02); }
 .filter-label { font-size:10px; color:var(--text-muted); font-weight:700; text-transform:uppercase; letter-spacing:.12em; font-family:var(--mono); }
 .filter-btn { padding:8px 14px; border-radius:999px; border:1px solid var(--border); background:transparent; color:var(--text-secondary); font-size:11px; font-weight:700; cursor:pointer; font-family:var(--sans); transition:all .18s; }
@@ -345,14 +322,11 @@ select option { background:#0c1120; }
 .search-input:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-glow); }
 .search-icon { position:absolute; left:11px; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:13px; pointer-events:none; }
 
-/* ── footer ── */
 .footer { margin-top:auto; padding:18px 4px 4px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:12px; color:var(--text-muted); }
 .footer a { color:var(--text-secondary); text-decoration:none; }
 .footer strong { color:var(--text-secondary); font-weight:600; }
 
-/* ══════════════════════════
-   KPI RESPONSÁVEIS TAB
-══════════════════════════ */
+/* KPI RESPONSÁVEIS */
 .resp-split {
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -513,7 +487,6 @@ select option { background:#0c1120; }
 .resp-valor-lbl { font-weight:600; color:var(--text-secondary); }
 .resp-valor-val { font-family:var(--mono); font-weight:800; font-size:14px; color:var(--text-primary); }
 
-/* Comparison panel */
 .resp-compare-panel {
   background:var(--surface-1);
   border:1px solid var(--border);
@@ -560,54 +533,7 @@ select option { background:#0c1120; }
 .resp-cmp-seg:first-child { border-radius:999px 0 0 999px; }
 .resp-cmp-seg:last-child  { border-radius:0 999px 999px 0; }
 
-@media (max-width:960px) {
-  .resp-split { grid-template-columns:1fr; }
-  .resp-kpi-grid { grid-template-columns:repeat(3,1fr); }
-}
-@media (max-width:560px) {
-  .resp-kpi-grid { grid-template-columns:repeat(2,1fr); }
-  .resp-header { padding:16px; }
-  .resp-body { padding:14px 16px; }
-}
-
-/* ══════════════════════════
-   RESPONSIVE
-══════════════════════════ */
-@media (max-width:1280px) {
-  .main-grid { grid-template-columns:1fr; }
-  .stat-list { display:grid; grid-template-columns:repeat(2,1fr); }
-  .charts-3col { grid-template-columns:1fr 1fr; }
-}
-@media (max-width:960px) {
-  .kpi-row { grid-template-columns:repeat(2,1fr); }
-  .secondary-grid { grid-template-columns:1fr; }
-  .donut-layout { grid-template-columns:1fr; }
-  .donut-legend { flex-direction:row; flex-wrap:wrap; }
-  .legend-row { min-width:155px; }
-  .donut-canvas { min-height:200px; }
-  .charts-3col { grid-template-columns:1fr; }
-}
-@media (max-width:768px) {
-  .header { grid-template-columns:1fr auto; }
-  .clock-chip { display:none; }
-  .controls { grid-template-columns:1fr; }
-  .btn-row { flex-direction:row; }
-  .mode-toggle { width:100%; border-radius:var(--r-md); }
-  .mode-btn { flex:1; }
-  .status-chip { justify-content:flex-start; border-radius:var(--r-md); }
-  .tab-bar { width:100%; overflow-x:auto; }
-}
-@media (max-width:560px) {
-  .header { grid-template-columns:1fr; }
-  .kpi-row { grid-template-columns:1fr; }
-  .stat-list { grid-template-columns:1fr; }
-  .donut-legend { flex-direction:column; }
-  .col-chart { gap:8px; }
-}
-
-/* ══════════════════════════
-   TV MODE
-══════════════════════════ */
+/* TV MODE */
 body.mode-tv { padding-bottom:60px; }
 body.mode-tv .footer {
   position:fixed;
@@ -617,14 +543,8 @@ body.mode-tv .footer {
   z-index:100; margin:0;
 }
 body.mode-tv .clock-chip { display:flex; }
-@media (max-width:768px) {
-  body.mode-tv { padding-bottom:0; }
-  body.mode-tv .footer { position:static; border-radius:var(--r-md); margin-top:0; }
-}
 
-/* ══════════════════════════
-   FULLSCREEN MODE
-══════════════════════════ */
+/* FULLSCREEN */
 body.is-fullscreen { overflow:hidden; }
 body.is-fullscreen .app { height:100dvh; overflow:hidden; padding:10px 14px; gap:8px; }
 body.is-fullscreen .header,
@@ -658,7 +578,6 @@ body.is-fullscreen .legend-val  { font-size:14px; }
 body.is-fullscreen .footer      { display:none !important; }
 body.is-fullscreen .charts-3col { flex:1; min-height:0; gap:7px; }
 body.is-fullscreen .charts-3col .panel { min-height:0; }
-/* height distribution */
 body.is-fullscreen .tab-panel.active { display:flex; flex-direction:column; }
 body.is-fullscreen .kpi-row                { flex:0 0 auto; }
 body.is-fullscreen .main-grid             { flex:3 1 0; }
@@ -674,7 +593,7 @@ body.is-fullscreen .charts-3col .chart-wrap { flex:1; min-height:0; }
 body.is-fullscreen .stat-list { flex:1; overflow:hidden; justify-content:space-between; }
 body.is-fullscreen .donut-layout { height:100%; min-height:0; }
 body.is-fullscreen .donut-legend { overflow:hidden; gap:5px; }
-/* fs topbar */
+
 .fs-topbar { display:none; }
 .fs-title { font-size:clamp(15px,1.4vw,22px); font-weight:800; color:var(--text-primary); letter-spacing:-0.02em; display:flex; align-items:center; gap:10px; }
 .fs-title .fs-month { background:linear-gradient(135deg,var(--accent-bright),var(--accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
@@ -683,6 +602,44 @@ body.is-fullscreen .donut-legend { overflow:hidden; gap:5px; }
 .fs-clock .fs-blink { animation:ticker-blink 1s step-end infinite; color:var(--accent); }
 .btn-exit-fs { height:36px; padding:0 14px; border:1px solid var(--border-accent); border-radius:999px; background:rgba(79,156,249,0.08); color:var(--accent); font-family:var(--sans); font-size:12px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:7px; transition:background .2s,color .2s; }
 .btn-exit-fs:hover { background:rgba(79,156,249,0.16); color:var(--accent-bright); }
+
+/* RESPONSIVE */
+@media (max-width:1280px) {
+  .main-grid { grid-template-columns:1fr; }
+  .stat-list { display:grid; grid-template-columns:repeat(2,1fr); }
+  .charts-3col { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:960px) {
+  .kpi-row { grid-template-columns:repeat(2,1fr); }
+  .secondary-grid { grid-template-columns:1fr; }
+  .donut-layout { grid-template-columns:1fr; }
+  .donut-legend { flex-direction:row; flex-wrap:wrap; }
+  .legend-row { min-width:155px; }
+  .donut-canvas { min-height:200px; }
+  .charts-3col { grid-template-columns:1fr; }
+  .resp-split { grid-template-columns:1fr; }
+  .resp-kpi-grid { grid-template-columns:repeat(3,1fr); }
+}
+@media (max-width:768px) {
+  .header { grid-template-columns:1fr auto; }
+  .clock-chip { display:none; }
+  .controls { grid-template-columns:1fr; }
+  .btn-row { flex-direction:row; }
+  .mode-toggle { width:100%; border-radius:var(--r-md); }
+  .mode-btn { flex:1; }
+  .status-chip { justify-content:flex-start; border-radius:var(--r-md); }
+  .tab-bar { width:100%; overflow-x:auto; }
+}
+@media (max-width:560px) {
+  .header { grid-template-columns:1fr; }
+  .kpi-row { grid-template-columns:1fr; }
+  .stat-list { grid-template-columns:1fr; }
+  .donut-legend { flex-direction:column; }
+  .col-chart { gap:8px; }
+  .resp-kpi-grid { grid-template-columns:repeat(2,1fr); }
+  .resp-header { padding:16px; }
+  .resp-body { padding:14px 16px; }
+}
 @media (max-width:1280px) {
   body.is-fullscreen .main-grid { grid-template-columns:1fr; flex:2 1 0; }
   body.is-fullscreen .stat-list { display:grid; grid-template-columns:repeat(4,1fr); overflow:hidden; }
@@ -700,7 +657,7 @@ body.is-fullscreen .donut-legend { overflow:hidden; gap:5px; }
 }
 </style>
 </head>
-<body class="mode-tv">
+<body>
 <div class="app">
 
   <!-- HEADER -->
@@ -739,7 +696,7 @@ body.is-fullscreen .donut-legend { overflow:hidden; gap:5px; }
       </button>
     </div>
     <div class="mode-toggle">
-      <button class="mode-btn active" id="btnModeResponsive">Responsivo</button>
+      <button class="mode-btn" id="btnModeResponsive">Responsivo</button>
       <button class="mode-btn" id="btnModeTv">TV</button>
     </div>
     <div class="status-chip">
@@ -788,11 +745,9 @@ body.is-fullscreen .donut-legend { overflow:hidden; gap:5px; }
   <!-- ERROR -->
   <div class="error-banner" id="errorBox"></div>
   <!-- LOADING -->
-  <div class="loading-screen" id="loading"><div class="spinner"></div> Carregando dados…</div>
+  <div class="loading-screen" id="loading" style="display:none;"><div class="spinner"></div> Carregando dados…</div>
 
-  <!-- ══════════════════════
-       TAB 1: VISÃO GERAL
-  ══════════════════════ -->
+  <!-- TAB 1: VISÃO GERAL -->
   <div class="tab-panel active" id="tab-visao-geral">
 
     <div class="kpi-row">
@@ -862,21 +817,16 @@ body.is-fullscreen .donut-legend { overflow:hidden; gap:5px; }
       </div>
     </div>
 
-  </div><!-- /tab-visao-geral -->
+  </div>
 
-  <!-- ══════════════════════
-       TAB 2: KPI DIRETORIA
-  ══════════════════════ -->
+  <!-- TAB 2: KPI DIRETORIA -->
   <div class="tab-panel" id="tab-kpi-diretoria">
 
-    <!-- KPI cards top row -->
     <div class="kpi-row" id="kpi-dir-row" style="grid-template-columns:repeat(6,1fr)"></div>
 
     <div class="kpi-section-label"><span>Análises Visuais</span></div>
 
-    <!-- 3 charts -->
     <div class="charts-3col">
-      <!-- Andamento donut -->
       <div class="panel" style="overflow:visible;">
         <div class="panel-header">
           <span class="panel-title">Andamento · CPDs</span>
@@ -896,13 +846,11 @@ body.is-fullscreen .donut-legend { overflow:hidden; gap:5px; }
           <div class="donut-legend" id="dir-donut-legend" style="max-height:none;overflow:visible;"></div>
         </div>
       </div>
-      <!-- Pintura col chart -->
       <div class="panel">
         <div class="panel-header"><span class="panel-title">Tipo de Pintura</span></div>
         <div class="col-chart" id="dir-col-chart"></div>
         <p style="font-size:11px;color:var(--text-muted);margin-top:12px;font-style:italic;">Coluna Q da planilha</p>
       </div>
-      <!-- Empresa horizontal bar -->
       <div class="panel">
         <div class="panel-header"><span class="panel-title">Empresa de Vistoria</span></div>
         <div class="hbar-list" id="dir-hbar-list"></div>
@@ -912,7 +860,6 @@ body.is-fullscreen .donut-legend { overflow:hidden; gap:5px; }
 
     <div class="kpi-section-label"><span>Visão Detalhada dos CPDs</span></div>
 
-    <!-- Detail table -->
     <div class="panel" style="padding:0;overflow:visible;">
       <div class="filter-bar">
         <span class="filter-label">Filtrar:</span>
@@ -933,7 +880,7 @@ body.is-fullscreen .donut-legend { overflow:hidden; gap:5px; }
               <th data-dc="cpd" class="sorted">CPD <span class="sort-arr">↑</span></th>
               <th data-dc="enderecoImovel">ENDEREÇO</th>
               <th data-dc="responsavel">RESPONSÁVEL</th>
-              <th data-dc="andamento">ETAPA</th>
+              <th data-dc="andamentoExibido">ETAPA</th>
               <th data-dc="entregaChave">ENTREGA CHAVE <span class="sort-arr">↓</span></th>
               <th data-dc="diasAtraso">DIAS ABERTO <span class="sort-arr">↓</span></th>
               <th data-dc="valor">VALOR (R$) <span class="sort-arr">↓</span></th>
@@ -946,24 +893,19 @@ body.is-fullscreen .donut-legend { overflow:hidden; gap:5px; }
       <div style="padding:10px 18px;font-size:10px;color:var(--text-muted);text-align:center;border-top:1px solid var(--border);" id="dirCount">—</div>
     </div>
 
-  </div><!-- /tab-kpi-diretoria -->
+  </div>
 
-  <!-- ══════════════════════
-       TAB 3: KPI RESPONSÁVEIS
-  ══════════════════════ -->
+  <!-- TAB 3: KPI RESPONSÁVEIS -->
   <div class="tab-panel" id="tab-kpi-responsaveis">
 
-    <!-- Summary KPI row -->
     <div class="kpi-row" id="resp-kpi-row" style="grid-template-columns:repeat(4,1fr)"></div>
 
     <div class="kpi-section-label"><span>Desempenho Individual · Maio 2026</span></div>
 
-    <!-- Split: Anne | Ariel -->
     <div class="resp-split" id="resp-split-cards"></div>
 
     <div class="kpi-section-label"><span>Comparativo entre Responsáveis</span></div>
 
-    <!-- Comparison bar chart -->
     <div class="resp-compare-panel">
       <div class="resp-compare-header">
         <span class="resp-compare-title">📊 Comparativo Visual — Anne vs Ariel</span>
@@ -972,7 +914,7 @@ body.is-fullscreen .donut-legend { overflow:hidden; gap:5px; }
       <div class="resp-compare-body" id="resp-compare-body"></div>
     </div>
 
-  </div><!-- /tab-kpi-responsaveis -->
+  </div>
 
   <!-- FOOTER -->
   <footer class="footer">
@@ -980,7 +922,7 @@ body.is-fullscreen .donut-legend { overflow:hidden; gap:5px; }
     <span><strong>Contato:</strong> (27) 99857-0766 &nbsp;·&nbsp; <a href="mailto:euarielaraujo@gmail.com">euarielaraujo@gmail.com</a></span>
   </footer>
 
-</div><!-- /.app -->
+</div>
 
 <script>
 'use strict';
@@ -988,11 +930,9 @@ Chart.register(ChartDataLabels);
 Chart.defaults.font.family = "'DM Sans', sans-serif";
 Chart.defaults.color = '#8fa3c4';
 
-/* ══════════════════════════════════════
-   CONSTANTS
-══════════════════════════════════════ */
-const SHEET_ID   = '1km8r-cXYB4Kzt04d-nRBOYF-J51XpXCyGnVeeqpGHSA';
-const KPI_SHEET  = 'KPI Maio 2026';
+/* ── CONSTANTS ── */
+const SHEET_ID  = '1km8r-cXYB4Kzt04d-nRBOYF-J51XpXCyGnVeeqpGHSA';
+const KPI_SHEET = 'KPI Maio 2026';
 const MONTHS = [
   {label:'Janeiro 2026',   sheet:'Janeiro 2026'},
   {label:'Fevereiro 2026', sheet:'Fevereiro 2026', fallbackSheet:'Feveireiro 2026'},
@@ -1007,34 +947,30 @@ const MONTHS = [
   {label:'Novembro 2026',  sheet:'Novembro 2026'},
   {label:'Dezembro 2026',  sheet:'Dezembro 2026'},
 ];
-const COLORS_C2  = ['#4f9cf9','#2dd4a0','#f5b944','#f26b6b','#a78bfa'];
-const COLORS_C3  = ['#2dd4a0','#f5b944','#f26b6b'];
-const LABELS_C2  = ['Hauseful','Assaz','Rede','Isaias','Isenta'];
-const LABELS_C3  = ['Pintura Nova','Pintura em Uso','Entregar Pintado'];
+const COLORS_C2 = ['#4f9cf9','#2dd4a0','#f5b944','#f26b6b','#a78bfa'];
+const COLORS_C3 = ['#2dd4a0','#f5b944','#f26b6b'];
+const LABELS_C2 = ['Hauseful','Assaz','Rede','Isaias','Isenta'];
+const LABELS_C3 = ['Pintura Nova','Pintura em Uso','Entregar Pintado'];
 
-/* ══════════════════════════════════════
-   DOM REFS
-══════════════════════════════════════ */
+/* ── DOM REFS ── */
 const $ = id => document.getElementById(id);
 const el = {
-  select:    $('monthSelect'),
-  tituloMes: $('titulo-mes'),
-  loading:   $('loading'),
-  errorBox:  $('errorBox'),
-  statusDot: $('statusDot'),
-  statusText:$('statusText'),
-  btnUpdate: $('btnAtualizar'),
-  btnFS:     $('btnFullscreen'),
-  btnResp:   $('btnModeResponsive'),
-  btnTv:     $('btnModeTv'),
-  clockH:    $('clockH'),
-  clockM:    $('clockM'),
+  select:     $('monthSelect'),
+  tituloMes:  $('titulo-mes'),
+  loading:    $('loading'),
+  errorBox:   $('errorBox'),
+  statusDot:  $('statusDot'),
+  statusText: $('statusText'),
+  btnUpdate:  $('btnAtualizar'),
+  btnFS:      $('btnFullscreen'),
+  btnResp:    $('btnModeResponsive'),
+  btnTv:      $('btnModeTv'),
+  clockH:     $('clockH'),
+  clockM:     $('clockM'),
 };
 let charts = {};
 
-/* ══════════════════════════════════════
-   UTILITIES
-══════════════════════════════════════ */
+/* ── UTILITIES ── */
 const money = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
 const sumArr = arr => (arr||[]).reduce((a,b)=>a+Number(b||0),0);
 function normalizeNum(v){
@@ -1044,29 +980,23 @@ function normalizeNum(v){
   const n=Number(c); return isFinite(n)?n:0;
 }
 
-/* ══════════════════════════════════════
-   CLOCK
-══════════════════════════════════════ */
+/* ── CLOCK ── */
 function tickClock(){
   const d=new Date();
   const h=String(d.getHours()).padStart(2,'0'), m=String(d.getMinutes()).padStart(2,'0');
   el.clockH.textContent=h; el.clockM.textContent=m;
   const fh=$('fsClockH'), fm=$('fsClockM');
-  if(fh)fh.textContent=h; if(fm)fm.textContent=m;
+  if(fh) fh.textContent=h; if(fm) fm.textContent=m;
 }
 tickClock(); setInterval(tickClock,1000);
 
-/* ══════════════════════════════════════
-   STATUS
-══════════════════════════════════════ */
+/* ── STATUS ── */
 function setStatus(type,msg){
   el.statusDot.className='status-dot '+(type==='ok'?'ok':type==='loading'?'loading':type==='error'?'error':'idle');
   el.statusText.textContent=msg;
 }
 
-/* ══════════════════════════════════════
-   TAB SYSTEM
-══════════════════════════════════════ */
+/* ── TAB SYSTEM ── */
 let activeTab = 'visao-geral';
 document.querySelectorAll('.tab-btn').forEach(btn=>{
   btn.addEventListener('click',()=>{
@@ -1080,25 +1010,24 @@ document.querySelectorAll('.tab-btn').forEach(btn=>{
   });
 });
 
-/* ══════════════════════════════════════
-   VIEW MODE
-══════════════════════════════════════ */
+/* ── VIEW MODE ── */
 function setMode(mode){
-  const m=mode==='tv'?'tv':'responsive';
-  document.body.classList.toggle('mode-tv',m==='tv');
-  document.body.classList.toggle('mode-responsive',m==='responsive');
-  el.btnResp.classList.toggle('active',m==='responsive');
-  el.btnTv.classList.toggle('active',m==='tv');
-  localStorage.setItem('adViewMode',m);
+  const m = mode==='tv' ? 'tv' : 'responsive';
+  document.body.classList.toggle('mode-tv', m==='tv');
+  document.body.classList.toggle('mode-responsive', m==='responsive');
+  el.btnResp.classList.toggle('active', m==='responsive');
+  el.btnTv.classList.toggle('active', m==='tv');
+  localStorage.setItem('adViewMode', m);
   setTimeout(()=>Object.values(charts).forEach(c=>c?.resize()),200);
 }
 el.btnResp.addEventListener('click',()=>setMode('responsive'));
 el.btnTv.addEventListener('click',()=>setMode('tv'));
-setMode(localStorage.getItem('adViewMode')||'tv');
 
-/* ══════════════════════════════════════
-   FULLSCREEN
-══════════════════════════════════════ */
+/* BUGFIX: init mode from localStorage — default to 'tv' */
+const savedMode = localStorage.getItem('adViewMode') || 'tv';
+setMode(savedMode);
+
+/* ── FULLSCREEN ── */
 function applyFsClass(isFs){
   document.body.classList.toggle('is-fullscreen',isFs);
   const fsMes=$('fsMes'); if(fsMes) fsMes.textContent=el.tituloMes.textContent;
@@ -1106,14 +1035,17 @@ function applyFsClass(isFs){
   el.btnFS.innerHTML = isFs ? svgIcon+'Sair' : svgIcon+'Tela cheia';
   setTimeout(()=>Object.values(charts).forEach(c=>c?.resize()),220);
 }
-el.btnFS.addEventListener('click',()=>{ if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{}); else document.exitFullscreen?.().catch(()=>{}); });
+el.btnFS.addEventListener('click',()=>{
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
+  else document.exitFullscreen?.().catch(()=>{});
+});
 $('btnExitFs')?.addEventListener('click',()=>document.exitFullscreen?.().catch(()=>{}));
 document.addEventListener('fullscreenchange',()=>applyFsClass(!!document.fullscreenElement));
 
-/* ══════════════════════════════════════
-   VISÃO GERAL — fetch & render
-══════════════════════════════════════ */
-function buildUrl(name){ return `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(name)}`; }
+/* ── VISÃO GERAL — fetch & render ── */
+function buildUrl(name){
+  return `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(name)}`;
+}
 async function fetchSheet(name){
   const r=await fetch(buildUrl(name),{cache:'no-store'});
   if(!r.ok) throw new Error('Aba não acessível: '+name);
@@ -1136,9 +1068,9 @@ function parseRows(rows){
 }
 
 function buildLegend(containerId,labels,data,colors){
-  const el=$(containerId); if(!el) return;
+  const container=$(containerId); if(!container) return;
   const total=sumArr(data);
-  el.innerHTML=labels.map((label,i)=>{
+  container.innerHTML=labels.map((label,i)=>{
     const v=Number(data[i]||0);
     const p=total>0?`${((v/total)*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}%`:'0%';
     return `<div class="legend-row">
@@ -1149,32 +1081,85 @@ function buildLegend(containerId,labels,data,colors){
   }).join('');
 }
 
-function destroyAll(){ Object.keys(charts).forEach(k=>{ charts[k]?.destroy(); delete charts[k]; }); }
+function destroyAll(){
+  Object.keys(charts).forEach(k=>{ charts[k]?.destroy(); delete charts[k]; });
+}
 
-const TOOLTIP_CFG = { backgroundColor:'#080c15', titleColor:'#f0f4ff', bodyColor:'#8fa3c4', borderColor:'rgba(79,156,249,0.2)', borderWidth:1, padding:12, cornerRadius:12 };
+const TOOLTIP_CFG = {
+  backgroundColor:'#080c15', titleColor:'#f0f4ff', bodyColor:'#8fa3c4',
+  borderColor:'rgba(79,156,249,0.2)', borderWidth:1, padding:12, cornerRadius:12
+};
 
 function renderCharts(d1,d2,d3){
   destroyAll();
-  charts.c1=new Chart($('c1'),{type:'bar',data:{labels:['Desocupações','Liberados','Pendentes','Sem Danos','Cobrança'],datasets:[{data:d1,backgroundColor:['#4f9cf9','#2dd4a0','#f5b944','#a78bfa','#f26b6b'],hoverBackgroundColor:['#7bb8ff','#5eedc3','#ffd070','#c4b0fd','#f98989'],borderRadius:8,borderSkipped:false,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',layout:{padding:{top:8,right:40,bottom:4,left:4}},plugins:{legend:{display:false},tooltip:TOOLTIP_CFG,datalabels:{color:'#f0f4ff',font:{weight:'800',size:13,family:"'DM Mono',monospace"},anchor:'end',align:'right',offset:6,clamp:true,clip:false,formatter:v=>v>0?v:'',backgroundColor:'rgba(8,12,21,0.85)',borderRadius:8,padding:{top:3,right:7,bottom:3,left:7},borderColor:'rgba(255,255,255,0.08)',borderWidth:1}},scales:{x:{suggestedMax:Math.max(...d1,1)*1.22,ticks:{color:'#4a6080',font:{size:12,weight:'600',family:"'DM Mono',monospace"}},grid:{color:'rgba(255,255,255,0.04)'},border:{color:'transparent'}},y:{ticks:{color:'#8fa3c4',font:{size:13,weight:'700'}},grid:{display:false},border:{color:'transparent'}}}}});
-  const mkDonut=(cid,labels,data,colors)=>new Chart($(cid),{type:'doughnut',data:{labels,datasets:[{data,backgroundColor:colors,borderColor:'#080c15',borderWidth:3,hoverOffset:10}]},options:{responsive:true,maintainAspectRatio:false,cutout:'65%',layout:{padding:14},plugins:{legend:{display:false},tooltip:TOOLTIP_CFG,datalabels:{display:false}}}});
-  charts.c2=mkDonut('c2',LABELS_C2,d2,COLORS_C2);
-  charts.c3=mkDonut('c3',LABELS_C3,d3,COLORS_C3);
+  charts.c1 = new Chart($('c1'),{
+    type:'bar',
+    data:{
+      labels:['Desocupações','Liberados','Pendentes','Sem Danos','Cobrança'],
+      datasets:[{
+        data:d1,
+        backgroundColor:['#4f9cf9','#2dd4a0','#f5b944','#a78bfa','#f26b6b'],
+        hoverBackgroundColor:['#7bb8ff','#5eedc3','#ffd070','#c4b0fd','#f98989'],
+        borderRadius:8, borderSkipped:false, borderWidth:0
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false, indexAxis:'y',
+      layout:{padding:{top:8,right:40,bottom:4,left:4}},
+      plugins:{
+        legend:{display:false}, tooltip:TOOLTIP_CFG,
+        datalabels:{
+          color:'#f0f4ff',
+          font:{weight:'800',size:13,family:"'DM Mono',monospace"},
+          anchor:'end', align:'right', offset:6, clamp:true, clip:false,
+          formatter:v=>v>0?v:'',
+          backgroundColor:'rgba(8,12,21,0.85)', borderRadius:8,
+          padding:{top:3,right:7,bottom:3,left:7},
+          borderColor:'rgba(255,255,255,0.08)', borderWidth:1
+        }
+      },
+      scales:{
+        x:{
+          suggestedMax:Math.max(...d1,1)*1.22,
+          ticks:{color:'#4a6080',font:{size:12,weight:'600',family:"'DM Mono',monospace"}},
+          grid:{color:'rgba(255,255,255,0.04)'}, border:{color:'transparent'}
+        },
+        y:{
+          ticks:{color:'#8fa3c4',font:{size:13,weight:'700'}},
+          grid:{display:false}, border:{color:'transparent'}
+        }
+      }
+    }
+  });
+
+  const mkDonut = (cid,labels,data,colors) => new Chart($(cid),{
+    type:'doughnut',
+    data:{labels,datasets:[{data,backgroundColor:colors,borderColor:'#080c15',borderWidth:3,hoverOffset:10}]},
+    options:{
+      responsive:true, maintainAspectRatio:false, cutout:'65%',
+      layout:{padding:14},
+      plugins:{legend:{display:false}, tooltip:TOOLTIP_CFG, datalabels:{display:false}}
+    }
+  });
+  charts.c2 = mkDonut('c2',LABELS_C2,d2,COLORS_C2);
+  charts.c3 = mkDonut('c3',LABELS_C3,d3,COLORS_C3);
 }
 
 function renderDashboard(data,text){
   const cobrados=data['Danos Cobrados']||0, recebidos=data['Danos Recebidos']||0;
   const taxaText=text['Taxa de Recuperação']||(cobrados>0?`${((recebidos/cobrados)*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}%`:'0%');
-  $('val-desocupacoes').textContent=data['Desocupações']||0;
-  $('val-cobrados').textContent=money.format(cobrados);
-  $('val-recebidos').textContent=money.format(recebidos);
-  $('val-taxa').textContent=taxaText;
-  $('bdg-pendentes').textContent=data['Pendentes']||0;
-  $('bdg-semdanos').textContent=data['Sem Danos']||0;
-  $('bdg-pinturanova').textContent=data['Pintura Nova']||0;
-  $('bdg-pinturauso').textContent=data['Pintura em Uso']||0;
-  $('bdg-entregaxentrada').textContent=`${data['Entrega x Entrada']||0} d`;
-  $('bdg-entregaxvistoria').textContent=`${data['Entrega x Vistoria']||0} d`;
-  $('bdg-dispxlib').textContent=`${data['Disponível x Liberada']||0} d`;
+  $('val-desocupacoes').textContent = data['Desocupações']||0;
+  $('val-cobrados').textContent     = money.format(cobrados);
+  $('val-recebidos').textContent    = money.format(recebidos);
+  $('val-taxa').textContent         = taxaText;
+  $('bdg-pendentes').textContent      = data['Pendentes']||0;
+  $('bdg-semdanos').textContent       = data['Sem Danos']||0;
+  $('bdg-pinturanova').textContent    = data['Pintura Nova']||0;
+  $('bdg-pinturauso').textContent     = data['Pintura em Uso']||0;
+  $('bdg-entregaxentrada').textContent= `${data['Entrega x Entrada']||0} d`;
+  $('bdg-entregaxvistoria').textContent= `${data['Entrega x Vistoria']||0} d`;
+  $('bdg-dispxlib').textContent       = `${data['Disponível x Liberada']||0} d`;
+
   const d1=[data['Desocupações']||0,data['Imóveis Liberados']||0,data['Pendentes']||0,data['Sem Danos']||0,data['Setor Cobrança']||0];
   const d2=[data['Hauseful']||0,data['Assaz']||0,data['Rede']||0,data['Isaias']||0,data['Isenta']||0];
   const d3=[data['Pintura Nova']||0,data['Pintura em Uso']||0,data['Entregar Pintado']||0];
@@ -1189,7 +1174,6 @@ async function loadMonth(idx){
   const month=MONTHS[idx];
   el.errorBox.style.display='none';
   el.loading.style.display='flex';
-  $('tab-visao-geral').classList.remove('active');
   setStatus('loading','Carregando '+month.label+'…');
   el.tituloMes.textContent=month.label;
   const fsMes=$('fsMes'); if(fsMes) fsMes.textContent=month.label;
@@ -1200,7 +1184,6 @@ async function loadMonth(idx){
     const {data,text}=parseRows(rows);
     renderDashboard(data,text);
     el.loading.style.display='none';
-    $('tab-visao-geral').classList.add('active');
     setStatus('ok',`${month.label} · ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`);
   }catch(e){
     console.error(e);
@@ -1221,9 +1204,9 @@ function buildSelect(){
 }
 window.addEventListener('resize',()=>Object.values(charts).forEach(c=>c?.resize()));
 
-/* ══════════════════════════════════════
-   KPI DIRETORIA — static data + logic
-══════════════════════════════════════ */
+/* ═══════════════════════════════════════
+   KPI DIRETORIA — static data
+═══════════════════════════════════════ */
 const TODAY_KPI = new Date(2026,5,5);
 const RAW_KPI = [
   {cpd:"4442",   responsavel:"Anne",  andamento:"Concluído", valor:0,    entregaChave:null,    pintura:"Uso",  empresaVistoria:""},
@@ -1287,45 +1270,90 @@ const RAW_KPI = [
   {cpd:"20046",  responsavel:"Anne",  andamento:"Fase 1",    valor:0,    entregaChave:"29/05", pintura:"Nova", empresaVistoria:""},
 ];
 
-function parseDateBR(s){ if(!s) return null; const[d,m]=s.split('/').map(Number); return (!d||!m)?null:new Date(2026,m-1,d); }
-function diasDesde(s){ const d=parseDateBR(s); if(!d) return 0; return Math.max(0,Math.floor((TODAY_KPI-d)/86400000)); }
-function normPintura(v){ const x=(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); if(!x) return 'Nova'; if(x.includes('uso')) return 'em uso'; if(x.includes('nova')||x==='novo') return 'nova'; if(x.includes('entregar')) return 'Entregar pintado'; return v; }
-function normEmpresa(v){ const x=(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); if(!x) return ''; if(x.includes('hause')) return 'Hauseful'; if(x.includes('assaz')) return 'Assaz'; if(x.includes('rede')) return 'Rede'; if(x.includes('isaias')) return 'Isaias'; if(x.includes('isenta')) return 'Isenta'; return v; }
-function computeStatus(a){ const t=(a||'').trim(); if(['Fase 1','Fase 2','Fase 3','Fase 4'].includes(t)) return 'EM_ANDAMENTO'; if(['Seguro','Cobrança','Cartão','Concluído'].includes(t)) return 'CONCLUIDO'; return 'PENDENTE'; }
-function displayAnd(a){ const t=(a||'').trim(); if(['Fase 1','Fase 2','Fase 3','Fase 4'].includes(t)) return 'Andamento'; if(!t) return 'Apuração Pendente'; return t; }
+function parseDateBR(s){
+  if(!s) return null;
+  const parts = s.split('/').map(Number);
+  const d = parts[0], m = parts[1];
+  return (!d||!m) ? null : new Date(2026,m-1,d);
+}
+function diasDesde(s){
+  const d=parseDateBR(s);
+  if(!d) return 0;
+  return Math.max(0,Math.floor((TODAY_KPI-d)/86400000));
+}
 
-const KPI_DATA = RAW_KPI.map(r=>({
-  ...r,
-  andamentoExibido: displayAnd(r.andamento),
-  tipoPintura: 'Pintura '+normPintura(r.pintura),
-  empresaVistoria: normEmpresa(r.empresaVistoria),
-  enderecoImovel: r.enderecoImovel||'',
-  diasAtraso: diasDesde(r.entregaChave),
-  status: computeStatus(r.andamento),
-}));
-// fix label Pintura Entregar pintado
-KPI_DATA.forEach(r=>{ if(r.tipoPintura==='Pintura Entregar pintado') r.tipoPintura='Entregar pintado'; });
+/* BUGFIX: normPintura returns consistent keys matching pinturaOrder */
+function normPintura(v){
+  const x=(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  if(!x) return 'Nova';
+  if(x.includes('uso')) return 'em uso';
+  if(x.includes('entregar')) return 'Entregar pintado';
+  return 'Nova'; /* default */
+}
 
-const KPI_TOTAL = KPI_DATA.length;
+function normEmpresa(v){
+  const x=(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  if(!x) return '';
+  if(x.includes('hause')) return 'Hauseful';
+  if(x.includes('assaz')) return 'Assaz';
+  if(x.includes('rede'))  return 'Rede';
+  if(x.includes('isaias'))return 'Isaias';
+  if(x.includes('isenta'))return 'Isenta';
+  return v;
+}
+
+function computeStatus(a){
+  const t=(a||'').trim();
+  if(['Fase 1','Fase 2','Fase 3','Fase 4'].includes(t)) return 'EM_ANDAMENTO';
+  if(['Seguro','Cobrança','Cartão','Concluído'].includes(t)) return 'CONCLUIDO';
+  return 'PENDENTE';
+}
+
+function displayAnd(a){
+  const t=(a||'').trim();
+  if(['Fase 1','Fase 2','Fase 3','Fase 4'].includes(t)) return 'Andamento';
+  if(!t) return 'Apuração Pendente';
+  return t;
+}
+
+/* BUGFIX: tipoPintura keys are now consistent:
+   'Pintura Nova', 'Pintura em uso', 'Entregar pintado' */
+const KPI_DATA = RAW_KPI.map(r=>{
+  const pNorm = normPintura(r.pintura);
+  let tipoPintura;
+  if(pNorm === 'Entregar pintado') tipoPintura = 'Entregar pintado';
+  else tipoPintura = 'Pintura ' + (pNorm === 'em uso' ? 'em uso' : 'Nova');
+
+  return {
+    ...r,
+    andamentoExibido: displayAnd(r.andamento),
+    tipoPintura,
+    enderecoImovel: r.enderecoImovel || '',
+    diasAtraso: diasDesde(r.entregaChave),
+    status: computeStatus(r.andamento),
+  };
+});
+
+const KPI_TOTAL  = KPI_DATA.length;
 const kpiApurados = KPI_DATA.filter(r=>r.status==='CONCLUIDO'||r.status==='EM_ANDAMENTO').length;
 const kpiPendentes= KPI_DATA.filter(r=>r.status==='PENDENTE').length;
 const kpiAndamento= KPI_DATA.filter(r=>r.status==='EM_ANDAMENTO').length;
 const kpiCobrado  = KPI_DATA.reduce((s,r)=>s+r.valor,0);
 const kpiRecebido = KPI_DATA.filter(r=>['Concluído','Seguro'].includes(r.andamento)&&r.valor>0).reduce((s,r)=>s+r.valor,0);
-const taxaRec     = kpiCobrado>0?Math.round(kpiRecebido/kpiCobrado*100):0;
+const taxaRec     = kpiCobrado>0 ? Math.round(kpiRecebido/kpiCobrado*100) : 0;
 
-// render KPI cards
+/* Render KPI cards */
 (function(){
-  const row=$('kpi-dir-row');
-  const cards=[
-    {icon:'📋',color:'blue',  label:'Total CPDs',        value:KPI_TOTAL,    note:'Maio 2026'},
-    {icon:'✅',color:'green', label:'Apurados',           value:kpiApurados,  note:`${Math.round(kpiApurados/KPI_TOTAL*100)}% do total`},
-    {icon:'⏳',color:'amber', label:'Apuração Pendente',  value:kpiPendentes, note:`${Math.round(kpiPendentes/KPI_TOTAL*100)}% do total`},
-    {icon:'🔄',color:'violet',label:'Em Andamento',       value:kpiAndamento, note:`${Math.round(kpiAndamento/KPI_TOTAL*100)}% do total`},
-    {icon:'💰',color:'amber', label:'Valor Cobrado',      value:money.format(kpiCobrado),  note:'Total no período', raw:true},
-    {icon:'💳',color:'teal',  label:'Taxa de Recuperação',value:taxaRec+'%',  note:'Recebido / Cobrado', raw:true},
+  const row = $('kpi-dir-row');
+  const cards = [
+    {icon:'📋',color:'blue',  label:'Total CPDs',         value:KPI_TOTAL,              note:'Maio 2026'},
+    {icon:'✅',color:'green', label:'Apurados',            value:kpiApurados,            note:`${Math.round(kpiApurados/KPI_TOTAL*100)}% do total`},
+    {icon:'⏳',color:'amber', label:'Apuração Pendente',   value:kpiPendentes,           note:`${Math.round(kpiPendentes/KPI_TOTAL*100)}% do total`},
+    {icon:'🔄',color:'violet',label:'Em Andamento',        value:kpiAndamento,           note:`${Math.round(kpiAndamento/KPI_TOTAL*100)}% do total`},
+    {icon:'💰',color:'amber', label:'Valor Cobrado',       value:money.format(kpiCobrado),note:'Total no período'},
+    {icon:'💳',color:'teal',  label:'Taxa de Recuperação', value:taxaRec+'%',            note:'Recebido / Cobrado'},
   ];
-  row.innerHTML=cards.map((c,i)=>`
+  row.innerHTML = cards.map((c,i)=>`
     <div class="kpi-card" style="animation-delay:${i*0.05}s">
       <div class="kpi-icon ${c.color}">${c.icon}</div>
       <div class="kpi-label">${c.label}</div>
@@ -1334,31 +1362,40 @@ const taxaRec     = kpiCobrado>0?Math.round(kpiRecebido/kpiCobrado*100):0;
     </div>`).join('');
 })();
 
-// donut chart (SVG)
+/* Donut SVG */
 (function(){
-  const byAnd={};
-  KPI_DATA.forEach(r=>{ byAnd[r.andamentoExibido]=(byAnd[r.andamentoExibido]||0)+1; });
-  const order=['Andamento','Apuração Pendente','Concluído','Seguro','Cobrança'];
-  const colors={'Andamento':'#4f9cf9','Apuração Pendente':'#f5b944','Concluído':'#2dd4a0','Seguro':'#2dd4bf','Cobrança':'#f26b6b','Cartão':'#a78bfa'};
-  const data=[...order.map(s=>({s,n:byAnd[s]||0})),...Object.entries(byAnd).filter(([s])=>!order.includes(s)).map(([s,n])=>({s,n}))].filter(d=>d.n>0);
-  const total=data.reduce((a,b)=>a+b.n,0);
-  $('dir-donut-val').textContent=total;
-  $('dir-donut-total').textContent='Total: '+total;
-  const R=60,circ=2*Math.PI*R; let off=0;
-  const g=$('dir-donut-arcs');
+  const byAnd = {};
+  KPI_DATA.forEach(r=>{ byAnd[r.andamentoExibido] = (byAnd[r.andamentoExibido]||0) + 1; });
+  const order  = ['Andamento','Apuração Pendente','Concluído','Seguro','Cobrança'];
+  const colors = {
+    'Andamento':'#4f9cf9','Apuração Pendente':'#f5b944',
+    'Concluído':'#2dd4a0','Seguro':'#2dd4bf','Cobrança':'#f26b6b','Cartão':'#a78bfa'
+  };
+  const data = [
+    ...order.map(s=>({s,n:byAnd[s]||0})),
+    ...Object.entries(byAnd).filter(([s])=>!order.includes(s)).map(([s,n])=>({s,n}))
+  ].filter(d=>d.n>0);
+
+  const total = data.reduce((a,b)=>a+b.n,0);
+  $('dir-donut-val').textContent   = total;
+  $('dir-donut-total').textContent = 'Total: '+total;
+
+  const R=60, circ=2*Math.PI*R; let off=0;
+  const g = $('dir-donut-arcs');
   data.forEach(d=>{
-    const len=d.n/total*circ;
-    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
-    c.setAttribute('cx',80);c.setAttribute('cy',80);c.setAttribute('r',R);
+    const len = d.n/total*circ;
+    const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',80); c.setAttribute('cy',80); c.setAttribute('r',R);
     c.setAttribute('fill','none'); c.setAttribute('stroke',colors[d.s]||'#555');
     c.setAttribute('stroke-width','26');
     c.setAttribute('stroke-dasharray',`${len} ${circ-len}`);
     c.setAttribute('stroke-dashoffset',-off);
     g.appendChild(c); off+=len;
   });
-  const leg=$('dir-donut-legend');
-  leg.innerHTML=data.map(d=>{
-    const p=Math.round(d.n/total*100);
+
+  const leg = $('dir-donut-legend');
+  leg.innerHTML = data.map(d=>{
+    const p = Math.round(d.n/total*100);
     return `<div class="legend-row">
       <span class="legend-dot" style="background:${colors[d.s]||'#555'};box-shadow:0 0 8px ${colors[d.s]||'#555'}88"></span>
       <div class="legend-info"><div class="legend-name">${d.s}</div><div class="legend-pct">${p}% do total</div></div>
@@ -1367,41 +1404,40 @@ const taxaRec     = kpiCobrado>0?Math.round(kpiRecebido/kpiCobrado*100):0;
   }).join('');
 })();
 
-// col chart (pintura)
+/* Col chart (pintura) */
 (function(){
-  const byP={};
-  KPI_DATA.forEach(r=>{ byP[r.tipoPintura]=(byP[r.tipoPintura]||0)+1; });
-  const order=['Pintura Nova','Pintura em uso','Entregar pintado'];
-  // normalize keys
-  const normalized={};
-  Object.entries(byP).forEach(([k,v])=>{
-    const kl=k.toLowerCase();
-    if(kl.includes('nova')) normalized['Pintura Nova']=(normalized['Pintura Nova']||0)+v;
-    else if(kl.includes('uso')) normalized['Pintura em uso']=(normalized['Pintura em uso']||0)+v;
-    else if(kl.includes('entregar')) normalized['Entregar pintado']=(normalized['Entregar pintado']||0)+v;
-    else normalized[k]=(normalized[k]||0)+v;
+  const counts = {'Pintura Nova':0, 'Pintura em uso':0, 'Entregar pintado':0};
+  KPI_DATA.forEach(r=>{
+    if(r.tipoPintura in counts) counts[r.tipoPintura]++;
+    else if(r.tipoPintura.toLowerCase().includes('nova'))  counts['Pintura Nova']++;
+    else if(r.tipoPintura.toLowerCase().includes('uso'))   counts['Pintura em uso']++;
+    else if(r.tipoPintura.toLowerCase().includes('entreg'))counts['Entregar pintado']++;
   });
-  const data=order.map(t=>({t,n:normalized[t]||0}));
-  const mx=Math.max(...data.map(d=>d.n),1);
-  const colors={'Pintura Nova':'#4f9cf9','Pintura em uso':'#a78bfa','Entregar pintado':'#2dd4a0'};
-  const cc=$('dir-col-chart');
-  cc.innerHTML=data.map(d=>`
+  const data    = Object.entries(counts);
+  const mx      = Math.max(...data.map(([,n])=>n), 1);
+  const colors  = {'Pintura Nova':'#4f9cf9','Pintura em uso':'#a78bfa','Entregar pintado':'#2dd4a0'};
+  const cc      = $('dir-col-chart');
+  cc.innerHTML  = data.map(([t,n])=>`
     <div class="col-item">
-      <div class="col-val">${d.n}</div>
-      <div class="col-bar" style="background:${colors[d.t]||'#555'};height:${Math.max(d.n/mx*180,8)}px"></div>
-      <div class="col-lbl">${d.t.replace('Pintura ','')}</div>
+      <div class="col-val">${n}</div>
+      <div class="col-bar" style="background:${colors[t]||'#555'};height:${Math.max(n/mx*180,8)}px"></div>
+      <div class="col-lbl">${t.replace('Pintura ','')}</div>
     </div>`).join('');
 })();
 
-// hbar (empresa vistoria) — will be updated after sheet load
-function renderHbar(data){
-  const order=['Hauseful','Assaz','Rede','Isaias','Isenta'];
-  const cols=['#4f9cf9','#a78bfa','#2dd4a0','#f5b944','#f26b6b','#ff7b3a'];
-  const entries=[...order.map((n,i)=>[n,data[n]||0,cols[i]]),...Object.entries(data).filter(([n])=>!order.includes(n)&&n).map(([n,v],i)=>[n,v,cols[order.length+i]||'#555'])].filter(([,v])=>v>0||order.includes(arguments[0]));
-  const all=[...order.map((n,i)=>[n,data[n]||0,cols[i]]),...Object.entries(data).filter(([n])=>!order.includes(n)&&n&&n!=='').map(([n,v],i)=>[n,v,cols[5+i]||'#555'])];
-  const mx=Math.max(...all.map(([,v])=>v),1);
-  $('dir-hbar-list').innerHTML=all.map(([name,cnt,col])=>{
-    const pct=Math.round(cnt/KPI_TOTAL*100);
+/* BUGFIX: renderHbar — removed bad arguments[0] reference */
+function renderHbar(empresaData){
+  const order = ['Hauseful','Assaz','Rede','Isaias','Isenta'];
+  const cols  = ['#4f9cf9','#a78bfa','#2dd4a0','#f5b944','#f26b6b','#ff7b3a'];
+  const all   = [
+    ...order.map((n,i) => [n, empresaData[n]||0, cols[i]]),
+    ...Object.entries(empresaData)
+      .filter(([n])=>!order.includes(n)&&n!=='')
+      .map(([n,v],i)=>[n,v,cols[5+i]||'#555'])
+  ];
+  const mx = Math.max(...all.map(([,v])=>v), 1);
+  $('dir-hbar-list').innerHTML = all.map(([name,cnt,col])=>{
+    const pct = Math.round(cnt/KPI_TOTAL*100);
     return `<div class="hbar-row">
       <div class="hbar-header"><span class="hbar-name">${name}</span><span class="hbar-meta">${cnt} (${pct}%)</span></div>
       <div class="hbar-track"><div class="hbar-fill" style="width:${cnt/mx*100}%;background:${col}"></div></div>
@@ -1410,25 +1446,57 @@ function renderHbar(data){
 }
 renderHbar({'Hauseful':0,'Assaz':0,'Rede':0,'Isaias':0,'Isenta':0});
 
-// table
+/* Table */
 let dirFilter='all', dirSortCol='cpd', dirSortDir=1, dirSearch='';
-function stageColor(a){ const m={'Concluído':'#2dd4a0','Andamento':'#4f9cf9','Apuração Pendente':'#f5b944','Seguro':'#2dd4bf','Cobrança':'#f26b6b','Cartão':'#a78bfa'}; return m[a]||'#6b7898'; }
+function stageColor(a){
+  const m={
+    'Concluído':'#2dd4a0','Andamento':'#4f9cf9',
+    'Apuração Pendente':'#f5b944','Seguro':'#2dd4bf',
+    'Cobrança':'#f26b6b','Cartão':'#a78bfa'
+  };
+  return m[a]||'#6b7898';
+}
+
 function renderDirTable(){
-  let rows=KPI_DATA.filter(r=>dirFilter==='all'||r.status===dirFilter);
-  if(dirSearch){ const q=dirSearch.toLowerCase(); rows=rows.filter(r=>r.cpd.toLowerCase().includes(q)||(r.enderecoImovel||'').toLowerCase().includes(q)||r.responsavel.toLowerCase().includes(q)||(r.andamentoExibido||'').toLowerCase().includes(q)); }
-  rows.sort((a,b)=>{ let va=a[dirSortCol],vb=b[dirSortCol]; if(typeof va==='string')va=va.toLowerCase(); if(typeof vb==='string')vb=vb.toLowerCase(); return va<vb?-dirSortDir:va>vb?dirSortDir:0; });
-  $('dirCount').textContent=`${rows.length} registro${rows.length!==1?'s':''} exibido${rows.length!==1?'s':''}`;
-  const tbody=$('dirTbody'); tbody.innerHTML='';
-  if(!rows.length){ tbody.innerHTML='<tr><td colspan="9" style="text-align:center;padding:28px;color:var(--text-muted);font-size:13px;">Nenhum registro encontrado</td></tr>'; return; }
+  let rows = KPI_DATA.filter(r=>dirFilter==='all'||r.status===dirFilter);
+  if(dirSearch){
+    const q = dirSearch.toLowerCase();
+    rows = rows.filter(r=>
+      r.cpd.toLowerCase().includes(q)||
+      (r.enderecoImovel||'').toLowerCase().includes(q)||
+      r.responsavel.toLowerCase().includes(q)||
+      (r.andamentoExibido||'').toLowerCase().includes(q)
+    );
+  }
+  rows.sort((a,b)=>{
+    let va=a[dirSortCol], vb=b[dirSortCol];
+    if(typeof va==='string') va=va.toLowerCase();
+    if(typeof vb==='string') vb=vb.toLowerCase();
+    return va<vb?-dirSortDir:va>vb?dirSortDir:0;
+  });
+
+  $('dirCount').textContent = `${rows.length} registro${rows.length!==1?'s':''} exibido${rows.length!==1?'s':''}`;
+  const tbody = $('dirTbody');
+  tbody.innerHTML = '';
+
+  if(!rows.length){
+    tbody.innerHTML='<tr><td colspan="9" style="text-align:center;padding:28px;color:var(--text-muted);font-size:13px;">Nenhum registro encontrado</td></tr>';
+    return;
+  }
+
   rows.forEach(r=>{
-    const sc=stageColor(r.andamentoExibido);
-    const da=r.diasAtraso;
-    const daColor=da>20?'var(--red)':da>0?'var(--amber)':'var(--text-muted)';
-    let stHtml='';
-    if(r.status==='EM_ANDAMENTO') stHtml=`<span class="status-pill2" style="background:rgba(79,156,249,0.12);color:#4f9cf9;border:1px solid rgba(79,156,249,0.28)">EM ANDAMENTO</span>`;
-    else if(r.status==='CONCLUIDO') stHtml=`<span class="status-pill2" style="background:rgba(45,212,160,0.12);color:#2dd4a0;border:1px solid rgba(45,212,160,0.28)">CONCLUÍDO</span>`;
-    else stHtml=`<span class="status-pill2" style="background:rgba(245,185,68,0.12);color:#f5b944;border:1px solid rgba(245,185,68,0.28)">PENDENTE</span>`;
-    const tr=document.createElement('tr');
+    const sc = stageColor(r.andamentoExibido);
+    const da = r.diasAtraso;
+    const daColor = da>20?'var(--red)':da>0?'var(--amber)':'var(--text-muted)';
+    let stHtml = '';
+    if(r.status==='EM_ANDAMENTO')
+      stHtml=`<span class="status-pill2" style="background:rgba(79,156,249,0.12);color:#4f9cf9;border:1px solid rgba(79,156,249,0.28)">EM ANDAMENTO</span>`;
+    else if(r.status==='CONCLUIDO')
+      stHtml=`<span class="status-pill2" style="background:rgba(45,212,160,0.12);color:#2dd4a0;border:1px solid rgba(45,212,160,0.28)">CONCLUÍDO</span>`;
+    else
+      stHtml=`<span class="status-pill2" style="background:rgba(245,185,68,0.12);color:#f5b944;border:1px solid rgba(245,185,68,0.28)">PENDENTE</span>`;
+
+    const tr = document.createElement('tr');
     tr.innerHTML=`
       <td>${r.status==='EM_ANDAMENTO'?'🔄':r.status==='CONCLUIDO'?'✅':'⏳'}</td>
       <td style="font-family:var(--mono);font-weight:700;color:var(--accent)">${r.cpd}</td>
@@ -1446,7 +1514,9 @@ function renderDirTable(){
 document.querySelectorAll('[data-filter2]').forEach(btn=>{
   btn.addEventListener('click',()=>{
     document.querySelectorAll('[data-filter2]').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active'); dirFilter=btn.dataset.filter2; renderDirTable();
+    btn.classList.add('active');
+    dirFilter=btn.dataset.filter2;
+    renderDirTable();
   });
 });
 $('dirSearch').addEventListener('input',e=>{ dirSearch=e.target.value; renderDirTable(); });
@@ -1454,89 +1524,97 @@ document.querySelectorAll('#dirTable thead th[data-dc]').forEach(th=>{
   th.addEventListener('click',()=>{
     const col=th.dataset.dc;
     if(dirSortCol===col) dirSortDir*=-1; else{ dirSortCol=col; dirSortDir=1; }
-    document.querySelectorAll('#dirTable thead th').forEach(t=>{ t.classList.remove('sorted'); const a=t.querySelector('.sort-arr'); if(a) a.textContent='↓'; });
-    th.classList.add('sorted'); const arr=th.querySelector('.sort-arr'); if(arr) arr.textContent=dirSortDir===1?'↑':'↓';
+    document.querySelectorAll('#dirTable thead th').forEach(t=>{
+      t.classList.remove('sorted');
+      const a=t.querySelector('.sort-arr'); if(a) a.textContent='↓';
+    });
+    th.classList.add('sorted');
+    const arr=th.querySelector('.sort-arr'); if(arr) arr.textContent=dirSortDir===1?'↑':'↓';
     renderDirTable();
   });
 });
 renderDirTable();
 
-// Try to enrich empresa vistoria from sheet
+/* Enrich empresa vistoria from sheet */
 (async function(){
   try{
-    const resp=await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(KPI_SHEET)}&headers=1`,{cache:'no-store'});
-    const txt=await resp.text();
-    const jsonText=txt.substring(txt.indexOf('{'),txt.lastIndexOf('}')+1);
-    const gviz=JSON.parse(jsonText);
-    const rows=(gviz.table.rows||[]).map(r=>(r.c||[]).map(c=>c?String(c.f??c.v??''):''));
-    const isHeader=r=>r.map(v=>v.toLowerCase()).join('|').includes('cpd');
-    const cleanRows=rows.filter(r=>r.some(v=>v.trim())&&!isHeader(r));
-    const byCpd=new Map();
-    cleanRows.forEach((row,i)=>{ const cpd=String(row[0]||'').trim().replace(/\.0$/,''); if(cpd) byCpd.set(cpd,row); });
-    const byEmpresa={};
+    const resp = await fetch(
+      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(KPI_SHEET)}&headers=1`,
+      {cache:'no-store'}
+    );
+    const txt = await resp.text();
+    const jsonText = txt.substring(txt.indexOf('{'), txt.lastIndexOf('}')+1);
+    const gviz = JSON.parse(jsonText);
+    const rows = (gviz.table.rows||[]).map(r=>(r.c||[]).map(c=>c?String(c.f??c.v??''):''));
+    const isHeader = r => r.map(v=>v.toLowerCase()).join('|').includes('cpd');
+    const cleanRows = rows.filter(r=>r.some(v=>v.trim())&&!isHeader(r));
+    const byCpd = new Map();
+    cleanRows.forEach((row,i)=>{
+      const cpd = String(row[0]||'').trim().replace(/\.0$/,'');
+      if(cpd) byCpd.set(cpd,row);
+    });
+    const byEmpresa = {};
     KPI_DATA.forEach((item,i)=>{
-      const row=byCpd.get(String(item.cpd).trim())||cleanRows[i];
+      const row = byCpd.get(String(item.cpd).trim()) || cleanRows[i];
       if(!row) return;
-      const emp=String(row[28]||'').trim();
-      const addr=String(row[31]||'').trim();
-      if(emp) item.empresaVistoria=normEmpresa(emp);
-      if(addr) item.enderecoImovel=addr;
+      const emp  = String(row[28]||'').trim();
+      const addr = String(row[31]||'').trim();
+      if(emp)  item.empresaVistoria = normEmpresa(emp);
+      if(addr) item.enderecoImovel  = addr;
     });
     KPI_DATA.forEach(r=>{ const k=r.empresaVistoria; if(k) byEmpresa[k]=(byEmpresa[k]||0)+1; });
     renderHbar(byEmpresa);
     renderDirTable();
-  }catch(e){ console.warn('KPI sheet enrich failed:',e); }
+  }catch(e){
+    console.warn('KPI sheet enrich failed:', e);
+  }
 })();
 
-/* ── boot ── */
+/* Boot */
 buildSelect();
 
-/* ══════════════════════════════════════
-   KPI RESPONSÁVEIS — render
-══════════════════════════════════════ */
+/* ═══════════════════════════════════════
+   KPI RESPONSÁVEIS
+═══════════════════════════════════════ */
 (function renderKpiResponsaveis(){
   const ANNE_COLOR  = '#4f9cf9';
   const ARIEL_COLOR = '#2dd4a0';
 
-  const anne  = KPI_DATA.filter(r => r.responsavel === 'Anne');
-  const ariel = KPI_DATA.filter(r => r.responsavel === 'Ariel');
+  const anne  = KPI_DATA.filter(r=>r.responsavel==='Anne');
+  const ariel = KPI_DATA.filter(r=>r.responsavel==='Ariel');
 
-  function stats(rows) {
+  function stats(rows){
     const total      = rows.length;
-    const concluidos = rows.filter(r => r.status === 'CONCLUIDO').length;
-    const andamento  = rows.filter(r => r.status === 'EM_ANDAMENTO').length;
-    const pendentes  = rows.filter(r => r.status === 'PENDENTE').length;
-    const cobrado    = rows.reduce((s, r) => s + r.valor, 0);
-    const taxaApur   = total > 0 ? Math.round((concluidos + andamento) / total * 100) : 0;
-
-    // By stage
-    const byStage = {};
-    rows.forEach(r => { byStage[r.andamentoExibido] = (byStage[r.andamentoExibido] || 0) + 1; });
-
-    // By pintura
-    const byPintura = {};
-    rows.forEach(r => {
-      const k = r.tipoPintura || 'Não informado';
-      byPintura[k] = (byPintura[k] || 0) + 1;
+    const concluidos = rows.filter(r=>r.status==='CONCLUIDO').length;
+    const andamento  = rows.filter(r=>r.status==='EM_ANDAMENTO').length;
+    const pendentes  = rows.filter(r=>r.status==='PENDENTE').length;
+    const cobrado    = rows.reduce((s,r)=>s+r.valor,0);
+    const taxaApur   = total>0 ? Math.round((concluidos+andamento)/total*100) : 0;
+    const byStage    = {};
+    rows.forEach(r=>{ byStage[r.andamentoExibido]=(byStage[r.andamentoExibido]||0)+1; });
+    /* BUGFIX: byPintura uses exact keys matching pinturaOrder below */
+    const byPintura  = {};
+    rows.forEach(r=>{
+      const k = r.tipoPintura || 'Pintura Nova';
+      byPintura[k] = (byPintura[k]||0)+1;
     });
-
-    return { total, concluidos, andamento, pendentes, cobrado, taxaApur, byStage, byPintura };
+    return {total,concluidos,andamento,pendentes,cobrado,taxaApur,byStage,byPintura};
   }
 
   const sAnne  = stats(anne);
   const sAriel = stats(ariel);
   const totalGeral = KPI_DATA.length;
 
-  // ── Top summary KPI row ──
+  /* Top summary row */
   const summaryCards = [
-    { icon:'👥', color:'blue',   label:'Total de CPDs',      value: totalGeral,    note:'Maio 2026' },
-    { icon:'👩', color:'blue',   label:'CPDs · Anne',         value: sAnne.total,   note:`${Math.round(sAnne.total/totalGeral*100)}% do total` },
-    { icon:'👨', color:'green',  label:'CPDs · Ariel',        value: sAriel.total,  note:`${Math.round(sAriel.total/totalGeral*100)}% do total` },
-    { icon:'💰', color:'amber',  label:'Valor Total Cobrado',  value: money.format(sAnne.cobrado + sAriel.cobrado), note:'Soma dos dois responsáveis', raw:true },
+    {icon:'👥',color:'blue', label:'Total de CPDs',     value:totalGeral,                        note:'Maio 2026'},
+    {icon:'👩',color:'blue', label:'CPDs · Anne',        value:sAnne.total,                       note:`${Math.round(sAnne.total/totalGeral*100)}% do total`},
+    {icon:'👨',color:'green',label:'CPDs · Ariel',       value:sAriel.total,                      note:`${Math.round(sAriel.total/totalGeral*100)}% do total`},
+    {icon:'💰',color:'amber',label:'Valor Total Cobrado',value:money.format(sAnne.cobrado+sAriel.cobrado), note:'Soma dos dois responsáveis'},
   ];
   const rowEl = $('resp-kpi-row');
-  if (rowEl) {
-    rowEl.innerHTML = summaryCards.map((c, i) => `
+  if(rowEl){
+    rowEl.innerHTML = summaryCards.map((c,i)=>`
       <div class="kpi-card" style="animation-delay:${i*0.05}s">
         <div class="kpi-icon ${c.color}">${c.icon}</div>
         <div class="kpi-label">${c.label}</div>
@@ -1545,36 +1623,30 @@ buildSelect();
       </div>`).join('');
   }
 
-  // ── Individual cards ──
   const stageColors = {
-    'Andamento':         '#4f9cf9',
-    'Apuração Pendente': '#f5b944',
-    'Concluído':         '#2dd4a0',
-    'Seguro':            '#2dd4bf',
-    'Cobrança':          '#f26b6b',
-    'Cartão':            '#a78bfa',
+    'Andamento':'#4f9cf9','Apuração Pendente':'#f5b944',
+    'Concluído':'#2dd4a0','Seguro':'#2dd4bf','Cobrança':'#f26b6b','Cartão':'#a78bfa',
   };
-  const stageOrder = ['Andamento', 'Concluído', 'Apuração Pendente', 'Seguro', 'Cobrança', 'Cartão'];
+  const stageOrder = ['Andamento','Concluído','Apuração Pendente','Seguro','Cobrança','Cartão'];
 
-  function buildPersonCard(name, s, rows, accent, emoji) {
+  function buildPersonCard(name, s, rows, accent, emoji){
     const kpiCells = [
-      { lbl:'CPDs',          val: s.total,            note:'Total atribuído',          color: accent },
-      { lbl:'Concluídos',    val: s.concluidos,        note:`${Math.round(s.concluidos/Math.max(s.total,1)*100)}% dos seus CPDs`, color: '#2dd4a0' },
-      { lbl:'Em Andamento',  val: s.andamento,         note:`${Math.round(s.andamento/Math.max(s.total,1)*100)}% dos seus CPDs`,  color: '#4f9cf9' },
-      { lbl:'Pendentes',     val: s.pendentes,         note:`${Math.round(s.pendentes/Math.max(s.total,1)*100)}% dos seus CPDs`,  color: '#f5b944' },
-      { lbl:'Valor Cobrado', val: money.format(s.cobrado), note:'No período',           color: '#a78bfa', raw:true },
-      { lbl:'Taxa Apuração', val: s.taxaApur + '%',    note:'Concluído + Andamento',    color: '#2dd4bf', raw:true },
+      {lbl:'CPDs',         val:s.total,             note:'Total atribuído',                        color:accent},
+      {lbl:'Concluídos',   val:s.concluidos,         note:`${Math.round(s.concluidos/Math.max(s.total,1)*100)}% dos seus CPDs`, color:'#2dd4a0'},
+      {lbl:'Em Andamento', val:s.andamento,          note:`${Math.round(s.andamento/Math.max(s.total,1)*100)}% dos seus CPDs`,  color:'#4f9cf9'},
+      {lbl:'Pendentes',    val:s.pendentes,          note:`${Math.round(s.pendentes/Math.max(s.total,1)*100)}% dos seus CPDs`,  color:'#f5b944'},
+      {lbl:'Valor Cobrado',val:money.format(s.cobrado),note:'No período',                          color:'#a78bfa'},
+      {lbl:'Taxa Apuração',val:s.taxaApur+'%',        note:'Concluído + Andamento',                color:'#2dd4bf'},
     ];
 
-    // Stages
     const sortedStages = [
-      ...stageOrder.map(s2 => [s2, s.byStage[s2] || 0]),
-      ...Object.entries(s.byStage).filter(([k]) => !stageOrder.includes(k))
-    ].filter(([, v]) => v > 0);
+      ...stageOrder.map(s2=>[s2, s.byStage[s2]||0]),
+      ...Object.entries(s.byStage).filter(([k])=>!stageOrder.includes(k))
+    ].filter(([,v])=>v>0);
 
-    const stageRows = sortedStages.map(([stageName, cnt]) => {
-      const pct = Math.round(cnt / s.total * 100);
-      const col = stageColors[stageName] || '#6b7898';
+    const stageRows = sortedStages.map(([stageName,cnt])=>{
+      const pct = Math.round(cnt/Math.max(s.total,1)*100);
+      const col = stageColors[stageName]||'#6b7898';
       return `<div class="resp-stage-row">
         <span class="resp-stage-dot" style="background:${col};box-shadow:0 0 7px ${col}88"></span>
         <span class="resp-stage-name">${stageName}</span>
@@ -1584,14 +1656,15 @@ buildSelect();
       </div>`;
     }).join('');
 
-    // Pintura breakdown
-    const pinturaOrder = ['Pintura nova', 'Pintura em uso', 'Entregar pintado'];
-    const pintColors   = { 'Pintura nova':'#4f9cf9', 'Pintura em uso':'#a78bfa', 'Entregar pintado':'#2dd4a0' };
-    const pinturaRows = pinturaOrder.map(tipo => {
-      const cnt = s.byPintura[tipo] || 0;
-      if (cnt === 0) return '';
-      const pct = Math.round(cnt / s.total * 100);
-      const col = pintColors[tipo] || '#6b7898';
+    /* BUGFIX: pinturaOrder keys match exactly what tipoPintura generates */
+    const pinturaOrder = ['Pintura Nova','Pintura em uso','Entregar pintado'];
+    const pintColors   = {'Pintura Nova':'#4f9cf9','Pintura em uso':'#a78bfa','Entregar pintado':'#2dd4a0'};
+
+    const pinturaRows = pinturaOrder.map(tipo=>{
+      const cnt = s.byPintura[tipo]||0;
+      if(cnt===0) return '';
+      const pct = Math.round(cnt/Math.max(s.total,1)*100);
+      const col = pintColors[tipo]||'#6b7898';
       return `<div class="resp-valor-row">
         <span class="resp-valor-lbl" style="display:flex;align-items:center;gap:7px;">
           <span style="width:8px;height:8px;border-radius:50%;background:${col};display:inline-block;flex-shrink:0;"></span>
@@ -1611,52 +1684,50 @@ buildSelect();
         </div>
         <div class="resp-total-badge" style="color:${accent};border-color:${accent}30;background:${accent}10;">${s.total} CPDs</div>
       </div>
-
       <div class="resp-kpi-grid">
-        ${kpiCells.map(c => `
+        ${kpiCells.map(c=>`
           <div class="resp-kpi-cell">
             <div class="resp-kpi-lbl">${c.lbl}</div>
             <div class="resp-kpi-val" style="color:${c.color}">${c.val}</div>
             <div class="resp-kpi-note">${c.note}</div>
           </div>`).join('')}
       </div>
-
       <div class="resp-body">
         <div>
           <div class="resp-section-title">Etapas em que está</div>
-          <div class="resp-stages-list">${stageRows}</div>
+          <div class="resp-stages-list">${stageRows||'<div class="resp-valor-row"><span class="resp-valor-lbl">Nenhuma etapa registrada</span></div>'}</div>
         </div>
         <div>
           <div class="resp-section-title">Tipo de Pintura</div>
-          ${pinturaRows || '<div class="resp-valor-row"><span class="resp-valor-lbl">Sem dados de pintura</span></div>'}
+          ${pinturaRows||'<div class="resp-valor-row"><span class="resp-valor-lbl">Sem dados de pintura</span></div>'}
         </div>
       </div>
     </div>`;
   }
 
   const splitEl = $('resp-split-cards');
-  if (splitEl) {
+  if(splitEl){
     splitEl.innerHTML =
       buildPersonCard('Anne',  sAnne,  anne,  ANNE_COLOR,  '👩') +
       buildPersonCard('Ariel', sAriel, ariel, ARIEL_COLOR, '👨');
   }
 
-  // ── Comparison bars ──
+  /* Comparison bars */
   const compareMetrics = [
-    { label:'Total de CPDs',      aVal: sAnne.total,      bVal: sAriel.total,      fmt: v => v },
-    { label:'Concluídos',         aVal: sAnne.concluidos, bVal: sAriel.concluidos, fmt: v => v },
-    { label:'Em Andamento',       aVal: sAnne.andamento,  bVal: sAriel.andamento,  fmt: v => v },
-    { label:'Pend. Apuração',     aVal: sAnne.pendentes,  bVal: sAriel.pendentes,  fmt: v => v },
-    { label:'Valor Cobrado (R$)', aVal: sAnne.cobrado,    bVal: sAriel.cobrado,    fmt: v => money.format(v) },
-    { label:'Taxa de Apuração',   aVal: sAnne.taxaApur,   bVal: sAriel.taxaApur,   fmt: v => v + '%' },
+    {label:'Total de CPDs',      aVal:sAnne.total,      bVal:sAriel.total,      fmt:v=>v},
+    {label:'Concluídos',         aVal:sAnne.concluidos, bVal:sAriel.concluidos, fmt:v=>v},
+    {label:'Em Andamento',       aVal:sAnne.andamento,  bVal:sAriel.andamento,  fmt:v=>v},
+    {label:'Pend. Apuração',     aVal:sAnne.pendentes,  bVal:sAriel.pendentes,  fmt:v=>v},
+    {label:'Valor Cobrado (R$)', aVal:sAnne.cobrado,    bVal:sAriel.cobrado,    fmt:v=>money.format(v)},
+    {label:'Taxa de Apuração',   aVal:sAnne.taxaApur,   bVal:sAriel.taxaApur,   fmt:v=>v+'%'},
   ];
 
   const compareBody = $('resp-compare-body');
-  if (compareBody) {
-    compareBody.innerHTML = compareMetrics.map(m => {
-      const sum = m.aVal + m.bVal || 1;
-      const aPct = Math.round(m.aVal / sum * 100);
-      const bPct = 100 - aPct;
+  if(compareBody){
+    compareBody.innerHTML = compareMetrics.map(m=>{
+      const sum  = (m.aVal+m.bVal)||1;
+      const aPct = Math.round(m.aVal/sum*100);
+      const bPct = 100-aPct;
       return `<div class="resp-cmp-row">
         <div class="resp-cmp-header">
           <span class="resp-cmp-label">${m.label}</span>
