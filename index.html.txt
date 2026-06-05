@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apuração de Danos · Araujo Dados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+<style>
+:root {
+  --bg: #05080f;
+  --surface-0: #080c15;
+  --surface-1: #0c1120;
+  --surface-2: #111829;
+  --surface-3: #162033;
+  --border: rgba(255,255,255,0.06);
+  --border-accent: rgba(99,179,255,0.18);
+  --text-primary: #f0f4ff;
+  --text-secondary: #8fa3c4;
+  --text-muted: #4a6080;
+  --accent: #4f9cf9;
+  --accent-bright: #7bb8ff;
+  --accent-glow: rgba(79,156,249,0.2);
+  --green: #2dd4a0;
+  --green-glow: rgba(45,212,160,0.18);
+  --amber: #f5b944;
+  --amber-glow: rgba(245,185,68,0.18);
+  --red: #f26b6b;
+  --red-glow: rgba(242,107,107,0.18);
+  --violet: #a78bfa;
+  --mono: 'DM Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { width: 100%; min-height: 100%; scroll-behavior: smooth; }
+
+@keyframes fadeIn   { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+@keyframes shimmer  { 0%{transform:translateX(-100%)} 100%{transform:translateX(200%)} }
+@keyframes pulse-dot{ 0%,100%{box-shadow:0 0 0 0 var(--green-glow)} 50%{box-shadow:0 0 0 6px transparent} }
+@keyframes spin     { to{transform:rotate(360deg)} }
+@keyframes card-in  { from{opacity:0;transform:translateY(24px) scale(0.97)} to{opacity:1;transform:translateY(0) scale(1)} }
+@keyframes ticker-blink { 0%,49%,100%{opacity:1} 50%,99%{opacity:0} }
+@keyframes tab-slide{ from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  position: relative;
+}
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background:
+    radial-gradient(ellipse 70% 55% at 10% -5%, rgba(79,156,249,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 5%,  rgba(45,212,160,0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 50% 110%, rgba(167,139,250,0.07) 0%, transparent 55%);
+  pointer-events:none; z-index:0;
+}
+body::after {
+  content:'';
+  position:fixed; inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size:40px 40px;
+  mask-image:radial-gradient(ellipse 100% 60% at 50% 0%, black, transparent);
+  pointer-events:none; z-index:0;
+}
+
+/* ── app shell ── */
+.app {
+  position:relative; z-index:1;
+  min-height:100dvh;
+  display:flex; flex-direction:column;
+  padding: clamp(16px,2vw,32px);
+  gap: clamp(12px,1.2vw,20px);
+  max-width:2200px; margin:0 auto; width:100%;
+}
+
+/* ── header ── */
+.header {
+  display:grid;
+  grid-template-columns:1fr auto auto;
+  gap:16px; align-items:start;
+  animation:fadeIn .5s ease both;
+}
+.eyebrow { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+.eyebrow-line { width:28px; height:2px; background:linear-gradient(90deg,var(--accent),transparent); border-radius:2px; }
+.eyebrow-text { font-size:11px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); font-family:var(--mono); }
+h1.page-title { font-size:clamp(26px,3vw,48px); font-weight:800; letter-spacing:-0.03em; line-height:1; }
+h1.page-title .highlight { background:linear-gradient(135deg,var(--accent-bright),var(--accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.page-sub { margin-top:8px; font-size:clamp(12px,.9vw,14px); color:var(--text-secondary); line-height:1.55; max-width:540px; }
+.logo-pill { display:flex; align-items:center; gap:10px; padding:10px 16px; background:var(--surface-2); border:1px solid var(--border-accent); border-radius:999px; backdrop-filter:blur(12px); }
+.logo-bars { display:flex; align-items:flex-end; gap:3px; height:26px; }
+.logo-bars span { width:5px; border-radius:3px; background:var(--accent); }
+.logo-bars span:nth-child(1){ height:38%; }
+.logo-bars span:nth-child(2){ height:100%; background:var(--accent-bright); }
+.logo-bars span:nth-child(3){ height:62%; }
+.logo-name { font-size:17px; font-weight:800; color:var(--text-primary); letter-spacing:-0.02em; }
+.logo-name em { font-style:normal; color:var(--accent); font-weight:600; }
+.clock-chip { display:flex; align-items:center; gap:8px; padding:10px 16px; background:var(--surface-1); border:1px solid var(--border); border-radius:999px; font-family:var(--mono); font-size:18px; font-weight:500; color:var(--text-secondary); letter-spacing:.04em; }
+.clock-sep { animation:ticker-blink 1s step-end infinite; color:var(--accent); }
+
+/* ── controls ── */
+.controls {
+  display:grid;
+  grid-template-columns: minmax(240px,360px) auto auto 1fr;
+  gap:12px; align-items:end;
+  background:var(--surface-1); border:1px solid var(--border); border-radius:var(--r-lg);
+  padding:clamp(12px,1vw,18px);
+  animation:fadeIn .6s ease .05s both;
+}
+.ctrl-group { display:flex; flex-direction:column; gap:6px; }
+.ctrl-label { font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted); font-family:var(--mono); }
+select {
+  appearance:none; background:var(--surface-2); border:1px solid var(--border);
+  color:var(--text-primary); padding:0 44px 0 16px; height:46px;
+  border-radius:var(--r-md); font-size:15px; font-weight:700; font-family:var(--sans);
+  cursor:pointer; outline:none; transition:border-color .2s,box-shadow .2s;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234f9cf9' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 14px center;
+}
+select:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-glow); }
+select option { background:#0c1120; }
+.btn-row { display:flex; gap:10px; align-items:center; }
+.btn { height:46px; padding:0 20px; border-radius:var(--r-md); border:none; font-family:var(--sans); font-size:14px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:8px; transition:transform .15s,box-shadow .2s; white-space:nowrap; }
+.btn:active { transform:scale(0.97); }
+.btn-primary { background:linear-gradient(135deg,#2563eb,var(--accent)); color:#fff; box-shadow:0 8px 24px rgba(79,156,249,0.28); }
+.btn-primary:hover { box-shadow:0 12px 30px rgba(79,156,249,0.4); transform:translateY(-1px); }
+.btn-ghost { background:var(--surface-2); border:1px solid var(--border); color:var(--text-secondary); }
+.btn-ghost:hover { border-color:var(--border-accent); color:var(--text-primary); }
+.mode-toggle { display:flex; gap:4px; align-items:center; background:var(--surface-0); border:1px solid var(--border); border-radius:999px; padding:4px; height:46px; }
+.mode-btn { height:36px; padding:0 14px; border:none; border-radius:999px; background:transparent; color:var(--text-muted); font-family:var(--sans); font-size:13px; font-weight:700; cursor:pointer; transition:all .2s; }
+.mode-btn.active { background:linear-gradient(135deg,#2563eb,var(--accent)); color:#fff; box-shadow:0 4px 14px rgba(79,156,249,0.3); }
+.mode-btn:not(.active):hover { color:var(--text-primary); background:var(--surface-2); }
+.status-chip { height:46px; display:flex; align-items:center; justify-content:flex-end; gap:9px; padding:0 16px; border-radius:999px; background:var(--surface-0); border:1px solid var(--border); font-size:13px; color:var(--text-secondary); font-family:var(--mono); }
+.status-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.status-dot.idle    { background:var(--text-muted); }
+.status-dot.ok      { background:var(--green); animation:pulse-dot 2s infinite; }
+.status-dot.loading { background:var(--amber); animation:pulse-dot .8s infinite; }
+.status-dot.error   { background:var(--red); }
+
+/* ── error / loading ── */
+.error-banner { display:none; background:rgba(242,107,107,0.08); border:1px solid rgba(242,107,107,0.3); border-radius:var(--r-md); padding:14px 18px; font-size:14px; color:#fca5a5; line-height:1.5; }
+.loading-screen { display:flex; align-items:center; justify-content:center; gap:14px; min-height:380px; background:var(--surface-1); border:1px solid var(--border); border-radius:var(--r-xl); color:var(--text-secondary); font-size:15px; font-weight:600; animation:fadeIn .3s ease; }
+.spinner { width:20px; height:20px; border:2.5px solid var(--border); border-top-color:var(--accent); border-radius:50%; animation:spin .75s linear infinite; }
+
+/* ══════════════════════════
+   TAB SYSTEM
+══════════════════════════ */
+.tab-bar {
+  display:flex;
+  gap:4px;
+  background:var(--surface-1);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:6px;
+  width:fit-content;
+  animation:fadeIn .55s ease .03s both;
+}
+.tab-btn {
+  height:40px;
+  padding:0 20px;
+  border:none;
+  border-radius:var(--r-md);
+  background:transparent;
+  color:var(--text-muted);
+  font-family:var(--sans);
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  transition:all .2s;
+  white-space:nowrap;
+}
+.tab-btn:hover { color:var(--text-primary); background:var(--surface-2); }
+.tab-btn.active {
+  background:linear-gradient(135deg,rgba(37,99,235,0.9),rgba(79,156,249,0.9));
+  color:#fff;
+  box-shadow:0 4px 16px rgba(79,156,249,0.3);
+}
+.tab-btn .tab-dot {
+  width:7px; height:7px; border-radius:50%;
+  background:currentColor; opacity:.5;
+  flex-shrink:0;
+}
+.tab-btn.active .tab-dot { opacity:1; background:#fff; box-shadow:0 0 8px rgba(255,255,255,0.6); }
+
+/* tab panels */
+.tab-panel { display:none; flex-direction:column; gap:clamp(12px,1.2vw,18px); }
+.tab-panel.active { display:flex; animation:tab-slide .35s ease both; }
+
+/* ── KPI cards (shared) ── */
+.kpi-row { display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(10px,1vw,16px); }
+.kpi-card {
+  background:var(--surface-1); border:1px solid var(--border); border-radius:var(--r-lg);
+  padding:clamp(16px,1.2vw,24px); position:relative; overflow:hidden;
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+  animation:card-in .6s ease both;
+}
+.kpi-card::before { content:''; position:absolute; inset:0 0 auto 0; height:1px; background:linear-gradient(90deg,transparent 5%,rgba(79,156,249,0.4) 50%,transparent 95%); }
+.kpi-card:nth-child(2){ animation-delay:.05s; }
+.kpi-card:nth-child(3){ animation-delay:.10s; }
+.kpi-card:nth-child(4){ animation-delay:.15s; }
+.kpi-card:nth-child(5){ animation-delay:.20s; }
+.kpi-card:nth-child(6){ animation-delay:.25s; }
+.kpi-card:hover { transform:translateY(-4px); border-color:var(--border-accent); box-shadow:0 20px 50px rgba(0,0,0,0.4); }
+.kpi-card::after { content:''; position:absolute; top:0; left:-100%; width:60%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.03),transparent); }
+.kpi-card:hover::after { animation:shimmer .65s ease; }
+.kpi-icon { width:36px; height:36px; border-radius:var(--r-sm); display:flex; align-items:center; justify-content:center; font-size:16px; margin-bottom:14px; }
+.kpi-icon.blue   { background:rgba(79,156,249,0.12); border:1px solid rgba(79,156,249,0.2); }
+.kpi-icon.green  { background:rgba(45,212,160,0.12); border:1px solid rgba(45,212,160,0.2); }
+.kpi-icon.amber  { background:rgba(245,185,68,0.12);  border:1px solid rgba(245,185,68,0.2); }
+.kpi-icon.violet { background:rgba(167,139,250,0.12); border:1px solid rgba(167,139,250,0.2); }
+.kpi-icon.red    { background:rgba(242,107,107,0.12); border:1px solid rgba(242,107,107,0.2); }
+.kpi-icon.teal   { background:rgba(45,212,191,0.12);  border:1px solid rgba(45,212,191,0.2); }
+.kpi-label { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--text-muted); font-family:var(--mono); margin-bottom:6px; }
+.kpi-value { font-size:clamp(24px,2.2vw,42px); font-weight:800; letter-spacing:-0.04em; color:var(--text-primary); line-height:1; overflow-wrap:anywhere; }
+.kpi-value.blue   { color:var(--accent); }
+.kpi-value.green  { color:var(--green); }
+.kpi-value.amber  { color:var(--amber); }
+.kpi-value.violet { color:var(--violet); }
+.kpi-value.red    { color:var(--red); }
+.kpi-value.teal   { color:#2dd4bf; }
+.kpi-note { font-size:12px; color:var(--text-muted); margin-top:8px; line-height:1.4; }
+
+/* ── panels ── */
+.panel {
+  background:var(--surface-1); border:1px solid var(--border); border-radius:var(--r-lg);
+  padding:clamp(16px,1.2vw,22px); position:relative; overflow:hidden;
+  animation:fadeIn .7s ease .1s both;
+}
+.panel::before { content:''; position:absolute; inset:0 0 auto 0; height:1px; background:linear-gradient(90deg,transparent 10%,rgba(79,156,249,0.3) 50%,transparent 90%); }
+.panel-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:clamp(12px,1vw,18px); gap:12px; }
+.panel-title { font-size:13px; font-weight:700; color:var(--text-secondary); letter-spacing:.05em; text-transform:uppercase; font-family:var(--mono); }
+.panel-badge { font-size:11px; font-weight:700; font-family:var(--mono); color:var(--accent); background:rgba(79,156,249,0.1); border:1px solid rgba(79,156,249,0.2); padding:3px 10px; border-radius:999px; }
+.chart-wrap { height:clamp(260px,30vh,400px); width:100%; }
+.chart-wrap.sm { height:clamp(240px,26vh,360px); }
+
+/* ── stat list ── */
+.stat-list { display:flex; flex-direction:column; gap:10px; }
+.stat-item { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 14px; border-radius:var(--r-md); background:var(--surface-2); border:1px solid var(--border); border-left:3px solid var(--border); transition:border-color .2s,background .2s; cursor:default; }
+.stat-item:hover { background:var(--surface-3); }
+.stat-item.ok     { border-left-color:var(--green); }
+.stat-item.warn   { border-left-color:var(--amber); }
+.stat-item.danger { border-left-color:var(--red); }
+.stat-icon { font-size:18px; flex-shrink:0; }
+.stat-info { flex:1; min-width:0; }
+.stat-name { font-size:13px; color:var(--text-secondary); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.stat-value { font-size:clamp(16px,1.4vw,22px); font-weight:800; color:var(--text-primary); font-family:var(--mono); letter-spacing:-0.02em; flex-shrink:0; }
+
+/* ── grids ── */
+.main-grid { display:grid; grid-template-columns:1fr 340px; gap:clamp(10px,1vw,16px); }
+.secondary-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(10px,1vw,16px); }
+
+/* ── donut layout ── */
+.donut-layout { display:grid; grid-template-columns:1fr 200px; gap:20px; align-items:center; height:100%; }
+.donut-canvas { position:relative; height:100%; }
+.donut-legend { display:flex; flex-direction:column; gap:8px; overflow:auto; }
+.legend-row { display:flex; align-items:center; gap:10px; padding:9px 11px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border); transition:background .18s; }
+.legend-row:hover { background:var(--surface-3); }
+.legend-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.legend-info { flex:1; min-width:0; }
+.legend-name { font-size:12px; font-weight:700; color:var(--text-secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.legend-pct { font-size:11px; color:var(--text-muted); font-family:var(--mono); }
+.legend-val { font-size:17px; font-weight:800; color:var(--text-primary); font-family:var(--mono); letter-spacing:-0.03em; flex-shrink:0; }
+
+/* ══════════════════════════
+   KPI TAB — extra components
+══════════════════════════ */
+/* section divider */
+.kpi-section-label {
+  display:flex; align-items:center; gap:12px; margin-top:4px;
+}
+.kpi-section-label span {
+  font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--text-muted); font-family:var(--mono); white-space:nowrap;
+}
+.kpi-section-label::after {
+  content:''; flex:1; height:1px;
+  background:linear-gradient(90deg, var(--border), transparent);
+}
+
+/* charts row 3-col */
+.charts-3col { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(10px,1vw,16px); }
+
+/* donut svg chart (no canvas) */
+.svg-donut-wrap { position:relative; width:min(100%,200px); aspect-ratio:1; margin:0 auto 14px; }
+.svg-donut-wrap svg { width:100%; height:100%; transform:rotate(-90deg); }
+.svg-donut-center { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; }
+.svg-donut-center .sdv { font-size:clamp(1.4rem,2.2vw,2rem); font-weight:800; line-height:1; color:var(--text-primary); }
+.svg-donut-center .sdl { font-size:11px; color:var(--text-muted); margin-top:5px; font-family:var(--mono); }
+
+/* horizontal bar */
+.hbar-list { display:flex; flex-direction:column; gap:10px; }
+.hbar-row { padding:11px 13px; border-radius:14px; background:var(--surface-2); border:1px solid var(--border); }
+.hbar-header { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:12px; margin-bottom:8px; }
+.hbar-name { font-weight:700; color:var(--text-primary); }
+.hbar-meta { font-family:var(--mono); font-size:11px; color:var(--text-muted); }
+.hbar-track { height:9px; background:rgba(255,255,255,0.06); border-radius:999px; overflow:hidden; }
+.hbar-fill { height:100%; border-radius:999px; transition:width 1s ease; }
+
+/* col chart */
+.col-chart { display:flex; align-items:flex-end; gap:14px; min-height:200px; padding-top:10px; }
+.col-item { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:7px; flex:1; }
+.col-bar { width:100%; max-width:80px; border-radius:10px 10px 4px 4px; min-height:8px; box-shadow:inset 0 1px 0 rgba(255,255,255,0.12); transition:height .8s cubic-bezier(.4,0,.2,1); }
+.col-val { font-size:12px; font-family:var(--mono); color:var(--text-primary); font-weight:700; }
+.col-lbl { font-size:11px; color:var(--text-muted); text-align:center; line-height:1.25; }
+
+/* table */
+.kpi-table-wrap { overflow-x:auto; border-radius:0 0 var(--r-lg) var(--r-lg); }
+.kpi-data-table { width:100%; min-width:960px; border-collapse:collapse; }
+.kpi-data-table thead th { padding:12px 14px; text-align:left; font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--text-muted); background:rgba(255,255,255,0.03); border-bottom:1px solid var(--border); cursor:pointer; user-select:none; white-space:nowrap; font-family:var(--mono); transition:color .2s; position:sticky; top:0; z-index:2; }
+.kpi-data-table thead th:hover { color:var(--accent-bright); }
+.kpi-data-table thead th.sorted { color:var(--accent); }
+.kpi-data-table tbody tr { border-bottom:1px solid rgba(255,255,255,0.04); transition:background .15s; }
+.kpi-data-table tbody tr:hover { background:rgba(255,255,255,0.025); }
+.kpi-data-table tbody td { padding:11px 14px; font-size:12px; color:var(--text-primary); vertical-align:middle; }
+.stage-pill,.status-pill2 { display:inline-flex; align-items:center; justify-content:center; padding:5px 10px; border-radius:999px; font-size:10px; font-weight:800; letter-spacing:.05em; white-space:nowrap; font-family:var(--mono); }
+.sort-arr { margin-left:4px; opacity:.4; }
+.sorted .sort-arr { opacity:1; }
+
+/* filter bar */
+.filter-bar { display:flex; align-items:center; gap:8px; padding:12px 18px; border-bottom:1px solid var(--border); flex-wrap:wrap; background:rgba(255,255,255,0.02); }
+.filter-label { font-size:10px; color:var(--text-muted); font-weight:700; text-transform:uppercase; letter-spacing:.12em; font-family:var(--mono); }
+.filter-btn { padding:8px 14px; border-radius:999px; border:1px solid var(--border); background:transparent; color:var(--text-secondary); font-size:11px; font-weight:700; cursor:pointer; font-family:var(--sans); transition:all .18s; }
+.filter-btn:hover { border-color:var(--border-accent); color:var(--text-primary); }
+.filter-btn.active { background:linear-gradient(135deg,#2563eb,var(--accent)); border-color:var(--accent); color:#fff; box-shadow:0 6px 18px rgba(79,156,249,0.28); }
+.search-wrap { position:relative; margin-left:auto; min-width:min(100%,240px); }
+.search-input { width:100%; background:var(--surface-2); border:1px solid var(--border); border-radius:var(--r-md); padding:10px 12px 10px 34px; color:var(--text-primary); font-size:12px; font-family:var(--sans); outline:none; transition:border-color .2s,box-shadow .2s; }
+.search-input:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-glow); }
+.search-icon { position:absolute; left:11px; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:13px; pointer-events:none; }
+
+/* ── footer ── */
+.footer { margin-top:auto; padding:18px 4px 4px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:12px; color:var(--text-muted); }
+.footer a { color:var(--text-secondary); text-decoration:none; }
+.footer strong { color:var(--text-secondary); font-weight:600; }
+
+/* ══════════════════════════
+   KPI RESPONSÁVEIS TAB
+══════════════════════════ */
+.resp-split {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(10px,1vw,16px);
+}
+.resp-card {
+  background:var(--surface-1);
+  border:1px solid var(--border);
+  border-radius:var(--r-xl);
+  overflow:hidden;
+  position:relative;
+  animation:card-in .6s ease both;
+}
+.resp-card::before {
+  content:'';
+  position:absolute;
+  inset:0 0 auto 0;
+  height:3px;
+  background:var(--resp-accent, rgba(255,255,255,0.1));
+  border-radius:var(--r-xl) var(--r-xl) 0 0;
+}
+.resp-header {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:20px 22px 16px;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(135deg, rgba(255,255,255,0.03), transparent);
+}
+.resp-avatar {
+  width:52px; height:52px; flex-shrink:0;
+  border-radius:16px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+  border:1px solid rgba(255,255,255,0.08);
+}
+.resp-info { flex:1; min-width:0; }
+.resp-name {
+  font-size:18px; font-weight:800; letter-spacing:-0.02em;
+  color:var(--text-primary); line-height:1;
+}
+.resp-role {
+  font-size:11px; font-weight:600; color:var(--text-muted);
+  letter-spacing:.08em; text-transform:uppercase;
+  font-family:var(--mono); margin-top:5px;
+}
+.resp-total-badge {
+  padding:8px 14px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:800;
+  font-family:var(--mono);
+  letter-spacing:-0.02em;
+  border:1px solid rgba(255,255,255,0.1);
+  background:rgba(255,255,255,0.05);
+  color:var(--text-primary);
+  flex-shrink:0;
+}
+.resp-kpi-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--border);
+  border-bottom:1px solid var(--border);
+}
+.resp-kpi-cell {
+  padding:16px 18px;
+  background:var(--surface-1);
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  transition:background .18s;
+}
+.resp-kpi-cell:hover { background:var(--surface-2); }
+.resp-kpi-lbl {
+  font-size:10px; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase;
+  color:var(--text-muted); font-family:var(--mono);
+}
+.resp-kpi-val {
+  font-size:clamp(18px,1.8vw,28px);
+  font-weight:800;
+  letter-spacing:-0.04em;
+  line-height:1;
+  color:var(--text-primary);
+}
+.resp-kpi-note {
+  font-size:11px; color:var(--text-muted);
+  font-family:var(--mono);
+}
+.resp-body {
+  padding:18px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.resp-section-title {
+  font-size:10px; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase;
+  color:var(--text-muted); font-family:var(--mono);
+  margin-bottom:4px;
+}
+.resp-stages-list {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.resp-stage-row {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  border-radius:var(--r-md);
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  transition:background .18s;
+}
+.resp-stage-row:hover { background:var(--surface-3); }
+.resp-stage-dot {
+  width:8px; height:8px; border-radius:50%; flex-shrink:0;
+}
+.resp-stage-name {
+  flex:1; font-size:12px; font-weight:700;
+  color:var(--text-secondary);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.resp-stage-count {
+  font-size:15px; font-weight:800; font-family:var(--mono);
+  color:var(--text-primary); flex-shrink:0;
+}
+.resp-stage-pct {
+  font-size:11px; font-family:var(--mono);
+  color:var(--text-muted); flex-shrink:0;
+  min-width:40px; text-align:right;
+}
+.resp-progress-bar {
+  height:6px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.06);
+  overflow:hidden;
+  flex:1;
+  max-width:80px;
+}
+.resp-progress-fill {
+  height:100%;
+  border-radius:999px;
+  transition:width 1s ease;
+}
+.resp-valor-row {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:10px;
+  padding:12px 14px;
+  border-radius:var(--r-md);
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  font-size:12px;
+}
+.resp-valor-lbl { font-weight:600; color:var(--text-secondary); }
+.resp-valor-val { font-family:var(--mono); font-weight:800; font-size:14px; color:var(--text-primary); }
+
+/* Comparison panel */
+.resp-compare-panel {
+  background:var(--surface-1);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  animation:fadeIn .7s ease .15s both;
+}
+.resp-compare-header {
+  padding:16px 20px;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(90deg,rgba(79,156,249,0.07),rgba(45,212,160,0.04));
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px;
+}
+.resp-compare-title {
+  font-size:12px; font-weight:700; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--text-secondary);
+  font-family:var(--mono);
+}
+.resp-compare-body { padding:18px 20px; display:flex; flex-direction:column; gap:12px; }
+.resp-cmp-row {
+  display:flex; flex-direction:column; gap:6px;
+}
+.resp-cmp-header {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:8px; font-size:12px;
+}
+.resp-cmp-label { font-weight:700; color:var(--text-primary); }
+.resp-cmp-vals {
+  display:flex; align-items:center; gap:10px;
+  font-family:var(--mono); font-size:11px; color:var(--text-muted);
+}
+.resp-cmp-track {
+  height:10px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.05);
+  overflow:hidden;
+  display:flex;
+}
+.resp-cmp-seg {
+  height:100%;
+  transition:width 1s ease;
+}
+.resp-cmp-seg:first-child { border-radius:999px 0 0 999px; }
+.resp-cmp-seg:last-child  { border-radius:0 999px 999px 0; }
+
+@media (max-width:960px) {
+  .resp-split { grid-template-columns:1fr; }
+  .resp-kpi-grid { grid-template-columns:repeat(3,1fr); }
+}
+@media (max-width:560px) {
+  .resp-kpi-grid { grid-template-columns:repeat(2,1fr); }
+  .resp-header { padding:16px; }
+  .resp-body { padding:14px 16px; }
+}
+
+/* ══════════════════════════
+   RESPONSIVE
+══════════════════════════ */
+@media (max-width:1280px) {
+  .main-grid { grid-template-columns:1fr; }
+  .stat-list { display:grid; grid-template-columns:repeat(2,1fr); }
+  .charts-3col { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:960px) {
+  .kpi-row { grid-template-columns:repeat(2,1fr); }
+  .secondary-grid { grid-template-columns:1fr; }
+  .donut-layout { grid-template-columns:1fr; }
+  .donut-legend { flex-direction:row; flex-wrap:wrap; }
+  .legend-row { min-width:155px; }
+  .donut-canvas { min-height:200px; }
+  .charts-3col { grid-template-columns:1fr; }
+}
+@media (max-width:768px) {
+  .header { grid-template-columns:1fr auto; }
+  .clock-chip { display:none; }
+  .controls { grid-template-columns:1fr; }
+  .btn-row { flex-direction:row; }
+  .mode-toggle { width:100%; border-radius:var(--r-md); }
+  .mode-btn { flex:1; }
+  .status-chip { justify-content:flex-start; border-radius:var(--r-md); }
+  .tab-bar { width:100%; overflow-x:auto; }
+}
+@media (max-width:560px) {
+  .header { grid-template-columns:1fr; }
+  .kpi-row { grid-template-columns:1fr; }
+  .stat-list { grid-template-columns:1fr; }
+  .donut-legend { flex-direction:column; }
+  .col-chart { gap:8px; }
+}
+
+/* ══════════════════════════
+   TV MODE
+══════════════════════════ */
+body.mode-tv { padding-bottom:60px; }
+body.mode-tv .footer {
+  position:fixed;
+  left:clamp(16px,2vw,32px); right:clamp(16px,2vw,32px); bottom:10px;
+  background:rgba(5,8,15,0.88); backdrop-filter:blur(16px);
+  border:1px solid var(--border); border-radius:999px; padding:10px 20px;
+  z-index:100; margin:0;
+}
+body.mode-tv .clock-chip { display:flex; }
+@media (max-width:768px) {
+  body.mode-tv { padding-bottom:0; }
+  body.mode-tv .footer { position:static; border-radius:var(--r-md); margin-top:0; }
+}
+
+/* ══════════════════════════
+   FULLSCREEN MODE
+══════════════════════════ */
+body.is-fullscreen { overflow:hidden; }
+body.is-fullscreen .app { height:100dvh; overflow:hidden; padding:10px 14px; gap:8px; }
+body.is-fullscreen .header,
+body.is-fullscreen .controls,
+body.is-fullscreen .error-banner,
+body.is-fullscreen .loading-screen,
+body.is-fullscreen .tab-bar { display:none !important; }
+body.is-fullscreen .fs-topbar { display:flex !important; align-items:center; justify-content:space-between; gap:12px; flex-shrink:0; padding:0 4px; }
+body.is-fullscreen .tab-panel.active { flex:1; min-height:0; overflow:hidden; gap:7px; }
+body.is-fullscreen .kpi-row { gap:7px; flex-shrink:0; }
+body.is-fullscreen .kpi-card { padding:11px 14px; min-height:0; animation:none; }
+body.is-fullscreen .kpi-icon { width:28px; height:28px; font-size:13px; margin-bottom:8px; }
+body.is-fullscreen .kpi-label { font-size:9px; margin-bottom:3px; }
+body.is-fullscreen .kpi-value { font-size:clamp(18px,2.1vw,32px); }
+body.is-fullscreen .kpi-note  { font-size:10px; margin-top:4px; }
+body.is-fullscreen .main-grid { flex:1; min-height:0; gap:7px; }
+body.is-fullscreen .panel { animation:none; padding:11px 13px; }
+body.is-fullscreen .panel-header { margin-bottom:7px; }
+body.is-fullscreen .panel-title  { font-size:11px; }
+body.is-fullscreen .chart-wrap,
+body.is-fullscreen .chart-wrap.sm { height:100%; min-height:0; }
+body.is-fullscreen .stat-item { padding:8px 11px; border-radius:10px; }
+body.is-fullscreen .stat-icon { font-size:14px; }
+body.is-fullscreen .stat-name { font-size:11px; }
+body.is-fullscreen .stat-value { font-size:clamp(13px,1.3vw,18px); }
+body.is-fullscreen .secondary-grid { flex:1; min-height:0; gap:7px; }
+body.is-fullscreen .legend-row  { padding:6px 9px; border-radius:9px; }
+body.is-fullscreen .legend-name { font-size:11px; }
+body.is-fullscreen .legend-pct  { font-size:10px; }
+body.is-fullscreen .legend-val  { font-size:14px; }
+body.is-fullscreen .footer      { display:none !important; }
+body.is-fullscreen .charts-3col { flex:1; min-height:0; gap:7px; }
+body.is-fullscreen .charts-3col .panel { min-height:0; }
+/* height distribution */
+body.is-fullscreen .tab-panel.active { display:flex; flex-direction:column; }
+body.is-fullscreen .kpi-row                { flex:0 0 auto; }
+body.is-fullscreen .main-grid             { flex:3 1 0; }
+body.is-fullscreen .secondary-grid        { flex:2 1 0; }
+body.is-fullscreen .charts-3col           { flex:2 1 0; }
+body.is-fullscreen .kpi-section-label     { flex:0 0 auto; }
+body.is-fullscreen .main-grid .panel,
+body.is-fullscreen .secondary-grid .panel,
+body.is-fullscreen .charts-3col .panel   { display:flex; flex-direction:column; min-height:0; }
+body.is-fullscreen .main-grid .chart-wrap,
+body.is-fullscreen .secondary-grid .chart-wrap,
+body.is-fullscreen .charts-3col .chart-wrap { flex:1; min-height:0; }
+body.is-fullscreen .stat-list { flex:1; overflow:hidden; justify-content:space-between; }
+body.is-fullscreen .donut-layout { height:100%; min-height:0; }
+body.is-fullscreen .donut-legend { overflow:hidden; gap:5px; }
+/* fs topbar */
+.fs-topbar { display:none; }
+.fs-title { font-size:clamp(15px,1.4vw,22px); font-weight:800; color:var(--text-primary); letter-spacing:-0.02em; display:flex; align-items:center; gap:10px; }
+.fs-title .fs-month { background:linear-gradient(135deg,var(--accent-bright),var(--accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.fs-meta { display:flex; align-items:center; gap:12px; }
+.fs-clock { font-family:var(--mono); font-size:clamp(16px,1.5vw,24px); font-weight:500; color:var(--text-secondary); letter-spacing:.05em; }
+.fs-clock .fs-blink { animation:ticker-blink 1s step-end infinite; color:var(--accent); }
+.btn-exit-fs { height:36px; padding:0 14px; border:1px solid var(--border-accent); border-radius:999px; background:rgba(79,156,249,0.08); color:var(--accent); font-family:var(--sans); font-size:12px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:7px; transition:background .2s,color .2s; }
+.btn-exit-fs:hover { background:rgba(79,156,249,0.16); color:var(--accent-bright); }
+@media (max-width:1280px) {
+  body.is-fullscreen .main-grid { grid-template-columns:1fr; flex:2 1 0; }
+  body.is-fullscreen .stat-list { display:grid; grid-template-columns:repeat(4,1fr); overflow:hidden; }
+}
+@media (max-width:960px) {
+  body.is-fullscreen .kpi-row          { grid-template-columns:repeat(4,1fr); }
+  body.is-fullscreen .secondary-grid   { grid-template-columns:1fr 1fr; }
+  body.is-fullscreen .charts-3col      { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:680px) {
+  body.is-fullscreen .kpi-row          { grid-template-columns:repeat(2,1fr); }
+  body.is-fullscreen .secondary-grid   { grid-template-columns:1fr; }
+  body.is-fullscreen .stat-list        { grid-template-columns:repeat(2,1fr); }
+  body.is-fullscreen .charts-3col      { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body class="mode-tv">
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-brand">
+      <div class="eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Dashboard mensal · 2026</span>
+      </div>
+      <h1 class="page-title">Apuração de Danos <span class="highlight" id="titulo-mes">Abril 2026</span></h1>
+      <p class="page-sub">Selecione o mês e navegue entre as abas para acessar visões diferentes.</p>
+    </div>
+    <div class="logo-pill">
+      <div class="logo-bars"><span></span><span></span><span></span></div>
+      <span class="logo-name">Araujo<em>Dados</em></span>
+    </div>
+    <div class="clock-chip" id="tvClock">
+      <span id="clockH">--</span><span class="clock-sep">:</span><span id="clockM">--</span>
+    </div>
+  </header>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <div class="ctrl-group">
+      <span class="ctrl-label">Mês de apuração</span>
+      <select id="monthSelect" aria-label="Selecionar mês"></select>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btnAtualizar">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        Atualizar
+      </button>
+      <button class="btn btn-ghost" id="btnFullscreen">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        Tela cheia
+      </button>
+    </div>
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="btnModeResponsive">Responsivo</button>
+      <button class="mode-btn" id="btnModeTv">TV</button>
+    </div>
+    <div class="status-chip">
+      <span class="status-dot idle" id="statusDot"></span>
+      <span id="statusText">Pronto para carregar</span>
+    </div>
+  </div>
+
+  <!-- TAB BAR -->
+  <div class="tab-bar">
+    <button class="tab-btn active" data-tab="visao-geral">
+      <span class="tab-dot"></span>
+      Visão Geral
+    </button>
+    <button class="tab-btn" data-tab="kpi-diretoria">
+      <span class="tab-dot"></span>
+      KPI Diretoria · Maio 2026
+    </button>
+    <button class="tab-btn" data-tab="kpi-responsaveis">
+      <span class="tab-dot"></span>
+      KPI Responsáveis · Maio 2026
+    </button>
+  </div>
+
+  <!-- FULLSCREEN TOPBAR -->
+  <div class="fs-topbar" id="fsTopbar">
+    <div class="fs-title">
+      <div style="height:20px;display:flex;align-items:flex-end;gap:3px;">
+        <span style="width:4px;border-radius:2px;background:var(--accent);height:38%;display:block"></span>
+        <span style="width:4px;border-radius:2px;background:var(--accent-bright);height:100%;display:block"></span>
+        <span style="width:4px;border-radius:2px;background:var(--accent);height:62%;display:block"></span>
+      </div>
+      Araujo<em style="font-style:normal;color:var(--accent);font-weight:600">Dados</em>
+      &nbsp;·&nbsp;
+      <span class="fs-month" id="fsMes">Abril 2026</span>
+    </div>
+    <div class="fs-meta">
+      <div class="fs-clock"><span id="fsClockH">--</span><span class="fs-blink">:</span><span id="fsClockM">--</span></div>
+      <button class="btn-exit-fs" id="btnExitFs">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        Sair
+      </button>
+    </div>
+  </div>
+
+  <!-- ERROR -->
+  <div class="error-banner" id="errorBox"></div>
+  <!-- LOADING -->
+  <div class="loading-screen" id="loading"><div class="spinner"></div> Carregando dados…</div>
+
+  <!-- ══════════════════════
+       TAB 1: VISÃO GERAL
+  ══════════════════════ -->
+  <div class="tab-panel active" id="tab-visao-geral">
+
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-icon blue">🏠</div>
+        <div class="kpi-label">Desocupações</div>
+        <div class="kpi-value blue" id="val-desocupacoes">—</div>
+        <div class="kpi-note">Total do mês selecionado</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon amber">💰</div>
+        <div class="kpi-label">Danos Cobrados</div>
+        <div class="kpi-value amber" id="val-cobrados">—</div>
+        <div class="kpi-note">Valor lançado para cobrança</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon green">✅</div>
+        <div class="kpi-label">Danos Recebidos</div>
+        <div class="kpi-value green" id="val-recebidos">—</div>
+        <div class="kpi-note">Valor recuperado no período</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon violet">📊</div>
+        <div class="kpi-label">Taxa de Recuperação</div>
+        <div class="kpi-value violet" id="val-taxa">—</div>
+        <div class="kpi-note">Recebido sobre cobrado</div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Distribuição Operacional</span></div>
+        <div class="chart-wrap"><canvas id="c1"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Indicadores</span></div>
+        <div class="stat-list">
+          <div class="stat-item warn"><span class="stat-icon">⏳</span><div class="stat-info"><div class="stat-name">Apurações Pendentes</div></div><span class="stat-value" id="bdg-pendentes">—</span></div>
+          <div class="stat-item ok"><span class="stat-icon">✅</span><div class="stat-info"><div class="stat-name">Sem Danos</div></div><span class="stat-value" id="bdg-semdanos">—</span></div>
+          <div class="stat-item ok"><span class="stat-icon">🎨</span><div class="stat-info"><div class="stat-name">Pintura Nova</div></div><span class="stat-value" id="bdg-pinturanova">—</span></div>
+          <div class="stat-item warn"><span class="stat-icon">🏠</span><div class="stat-info"><div class="stat-name">Pintura em Uso</div></div><span class="stat-value" id="bdg-pinturauso">—</span></div>
+          <div class="stat-item danger"><span class="stat-icon">🔑</span><div class="stat-info"><div class="stat-name">Entrega × Entrada</div></div><span class="stat-value" id="bdg-entregaxentrada">—</span></div>
+          <div class="stat-item warn"><span class="stat-icon">📝</span><div class="stat-info"><div class="stat-name">Entrega × Vistoria</div></div><span class="stat-value" id="bdg-entregaxvistoria">—</span></div>
+          <div class="stat-item ok"><span class="stat-icon">🚀</span><div class="stat-info"><div class="stat-name">Disponível × Liberada</div></div><span class="stat-value" id="bdg-dispxlib">—</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="secondary-grid">
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Responsável por Vistorias</span><span class="panel-badge" id="total-c2">Total: 0</span></div>
+        <div class="chart-wrap sm">
+          <div class="donut-layout">
+            <div class="donut-canvas"><canvas id="c2"></canvas></div>
+            <div class="donut-legend" id="legend-c2"></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Status de Pintura</span><span class="panel-badge" id="total-c3">Total: 0</span></div>
+        <div class="chart-wrap sm">
+          <div class="donut-layout">
+            <div class="donut-canvas"><canvas id="c3"></canvas></div>
+            <div class="donut-legend" id="legend-c3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /tab-visao-geral -->
+
+  <!-- ══════════════════════
+       TAB 2: KPI DIRETORIA
+  ══════════════════════ -->
+  <div class="tab-panel" id="tab-kpi-diretoria">
+
+    <!-- KPI cards top row -->
+    <div class="kpi-row" id="kpi-dir-row" style="grid-template-columns:repeat(6,1fr)"></div>
+
+    <div class="kpi-section-label"><span>Análises Visuais</span></div>
+
+    <!-- 3 charts -->
+    <div class="charts-3col">
+      <!-- Andamento donut -->
+      <div class="panel" style="overflow:visible;">
+        <div class="panel-header">
+          <span class="panel-title">Andamento · CPDs</span>
+          <span class="panel-badge" id="dir-donut-total">—</span>
+        </div>
+        <div class="chart-wrap sm" style="height:auto;min-height:0;">
+          <div class="svg-donut-wrap" id="dir-donut-wrap">
+            <svg id="dir-donut-svg" width="160" height="160" viewBox="0 0 160 160">
+              <circle cx="80" cy="80" r="60" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="26"/>
+              <g id="dir-donut-arcs"></g>
+            </svg>
+            <div class="svg-donut-center">
+              <div class="sdv" id="dir-donut-val">—</div>
+              <div class="sdl">Total</div>
+            </div>
+          </div>
+          <div class="donut-legend" id="dir-donut-legend" style="max-height:none;overflow:visible;"></div>
+        </div>
+      </div>
+      <!-- Pintura col chart -->
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Tipo de Pintura</span></div>
+        <div class="col-chart" id="dir-col-chart"></div>
+        <p style="font-size:11px;color:var(--text-muted);margin-top:12px;font-style:italic;">Coluna Q da planilha</p>
+      </div>
+      <!-- Empresa horizontal bar -->
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Empresa de Vistoria</span></div>
+        <div class="hbar-list" id="dir-hbar-list"></div>
+        <p style="font-size:11px;color:var(--text-muted);margin-top:12px;font-style:italic;">Coluna AC da planilha</p>
+      </div>
+    </div>
+
+    <div class="kpi-section-label"><span>Visão Detalhada dos CPDs</span></div>
+
+    <!-- Detail table -->
+    <div class="panel" style="padding:0;overflow:visible;">
+      <div class="filter-bar">
+        <span class="filter-label">Filtrar:</span>
+        <button class="filter-btn active" data-filter2="all">Todos</button>
+        <button class="filter-btn" data-filter2="EM_ANDAMENTO">Em Andamento</button>
+        <button class="filter-btn" data-filter2="CONCLUIDO">Concluído</button>
+        <button class="filter-btn" data-filter2="PENDENTE">Apuração Pendente</button>
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input class="search-input" id="dirSearch" placeholder="Buscar CPD, endereço…" />
+        </div>
+      </div>
+      <div class="kpi-table-wrap">
+        <table class="kpi-data-table" id="dirTable">
+          <thead>
+            <tr>
+              <th style="width:32px;"></th>
+              <th data-dc="cpd" class="sorted">CPD <span class="sort-arr">↑</span></th>
+              <th data-dc="enderecoImovel">ENDEREÇO</th>
+              <th data-dc="responsavel">RESPONSÁVEL</th>
+              <th data-dc="andamento">ETAPA</th>
+              <th data-dc="entregaChave">ENTREGA CHAVE <span class="sort-arr">↓</span></th>
+              <th data-dc="diasAtraso">DIAS ABERTO <span class="sort-arr">↓</span></th>
+              <th data-dc="valor">VALOR (R$) <span class="sort-arr">↓</span></th>
+              <th data-dc="status">STATUS</th>
+            </tr>
+          </thead>
+          <tbody id="dirTbody"></tbody>
+        </table>
+      </div>
+      <div style="padding:10px 18px;font-size:10px;color:var(--text-muted);text-align:center;border-top:1px solid var(--border);" id="dirCount">—</div>
+    </div>
+
+  </div><!-- /tab-kpi-diretoria -->
+
+  <!-- ══════════════════════
+       TAB 3: KPI RESPONSÁVEIS
+  ══════════════════════ -->
+  <div class="tab-panel" id="tab-kpi-responsaveis">
+
+    <!-- Summary KPI row -->
+    <div class="kpi-row" id="resp-kpi-row" style="grid-template-columns:repeat(4,1fr)"></div>
+
+    <div class="kpi-section-label"><span>Desempenho Individual · Maio 2026</span></div>
+
+    <!-- Split: Anne | Ariel -->
+    <div class="resp-split" id="resp-split-cards"></div>
+
+    <div class="kpi-section-label"><span>Comparativo entre Responsáveis</span></div>
+
+    <!-- Comparison bar chart -->
+    <div class="resp-compare-panel">
+      <div class="resp-compare-header">
+        <span class="resp-compare-title">📊 Comparativo Visual — Anne vs Ariel</span>
+        <span class="panel-badge" id="resp-compare-badge">Maio 2026</span>
+      </div>
+      <div class="resp-compare-body" id="resp-compare-body"></div>
+    </div>
+
+  </div><!-- /tab-kpi-responsaveis -->
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span>© 2026 <strong>Ariel Araujo</strong>. Todos os direitos reservados.</span>
+    <span><strong>Contato:</strong> (27) 99857-0766 &nbsp;·&nbsp; <a href="mailto:euarielaraujo@gmail.com">euarielaraujo@gmail.com</a></span>
+  </footer>
+
+</div><!-- /.app -->
+
+<script>
+'use strict';
+Chart.register(ChartDataLabels);
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.color = '#8fa3c4';
+
+/* ══════════════════════════════════════
+   CONSTANTS
+══════════════════════════════════════ */
+const SHEET_ID   = '1km8r-cXYB4Kzt04d-nRBOYF-J51XpXCyGnVeeqpGHSA';
+const KPI_SHEET  = 'KPI Maio 2026';
+const MONTHS = [
+  {label:'Janeiro 2026',   sheet:'Janeiro 2026'},
+  {label:'Fevereiro 2026', sheet:'Fevereiro 2026', fallbackSheet:'Feveireiro 2026'},
+  {label:'Março 2026',     sheet:'Março 2026',     fallbackSheet:'Marco 2026'},
+  {label:'Abril 2026',     sheet:'Abril 2026'},
+  {label:'Maio 2026',      sheet:'Maio 2026'},
+  {label:'Junho 2026',     sheet:'Junho 2026'},
+  {label:'Julho 2026',     sheet:'Julho 2026'},
+  {label:'Agosto 2026',    sheet:'Agosto 2026'},
+  {label:'Setembro 2026',  sheet:'Setembro 2026'},
+  {label:'Outubro 2026',   sheet:'Outubro 2026'},
+  {label:'Novembro 2026',  sheet:'Novembro 2026'},
+  {label:'Dezembro 2026',  sheet:'Dezembro 2026'},
+];
+const COLORS_C2  = ['#4f9cf9','#2dd4a0','#f5b944','#f26b6b','#a78bfa'];
+const COLORS_C3  = ['#2dd4a0','#f5b944','#f26b6b'];
+const LABELS_C2  = ['Hauseful','Assaz','Rede','Isaias','Isenta'];
+const LABELS_C3  = ['Pintura Nova','Pintura em Uso','Entregar Pintado'];
+
+/* ══════════════════════════════════════
+   DOM REFS
+══════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+const el = {
+  select:    $('monthSelect'),
+  tituloMes: $('titulo-mes'),
+  loading:   $('loading'),
+  errorBox:  $('errorBox'),
+  statusDot: $('statusDot'),
+  statusText:$('statusText'),
+  btnUpdate: $('btnAtualizar'),
+  btnFS:     $('btnFullscreen'),
+  btnResp:   $('btnModeResponsive'),
+  btnTv:     $('btnModeTv'),
+  clockH:    $('clockH'),
+  clockM:    $('clockM'),
+};
+let charts = {};
+
+/* ══════════════════════════════════════
+   UTILITIES
+══════════════════════════════════════ */
+const money = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const sumArr = arr => (arr||[]).reduce((a,b)=>a+Number(b||0),0);
+function normalizeNum(v){
+  if(v===null||v===undefined||v==='') return 0;
+  if(typeof v==='number') return v;
+  const c=String(v).replace(/R\$/g,'').replace(/%/g,'').replace(/\./g,'').replace(',','.').trim();
+  const n=Number(c); return isFinite(n)?n:0;
+}
+
+/* ══════════════════════════════════════
+   CLOCK
+══════════════════════════════════════ */
+function tickClock(){
+  const d=new Date();
+  const h=String(d.getHours()).padStart(2,'0'), m=String(d.getMinutes()).padStart(2,'0');
+  el.clockH.textContent=h; el.clockM.textContent=m;
+  const fh=$('fsClockH'), fm=$('fsClockM');
+  if(fh)fh.textContent=h; if(fm)fm.textContent=m;
+}
+tickClock(); setInterval(tickClock,1000);
+
+/* ══════════════════════════════════════
+   STATUS
+══════════════════════════════════════ */
+function setStatus(type,msg){
+  el.statusDot.className='status-dot '+(type==='ok'?'ok':type==='loading'?'loading':type==='error'?'error':'idle');
+  el.statusText.textContent=msg;
+}
+
+/* ══════════════════════════════════════
+   TAB SYSTEM
+══════════════════════════════════════ */
+let activeTab = 'visao-geral';
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const t=btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    $('tab-'+t)?.classList.add('active');
+    activeTab=t;
+    setTimeout(()=>Object.values(charts).forEach(c=>c?.resize()),120);
+  });
+});
+
+/* ══════════════════════════════════════
+   VIEW MODE
+══════════════════════════════════════ */
+function setMode(mode){
+  const m=mode==='tv'?'tv':'responsive';
+  document.body.classList.toggle('mode-tv',m==='tv');
+  document.body.classList.toggle('mode-responsive',m==='responsive');
+  el.btnResp.classList.toggle('active',m==='responsive');
+  el.btnTv.classList.toggle('active',m==='tv');
+  localStorage.setItem('adViewMode',m);
+  setTimeout(()=>Object.values(charts).forEach(c=>c?.resize()),200);
+}
+el.btnResp.addEventListener('click',()=>setMode('responsive'));
+el.btnTv.addEventListener('click',()=>setMode('tv'));
+setMode(localStorage.getItem('adViewMode')||'tv');
+
+/* ══════════════════════════════════════
+   FULLSCREEN
+══════════════════════════════════════ */
+function applyFsClass(isFs){
+  document.body.classList.toggle('is-fullscreen',isFs);
+  const fsMes=$('fsMes'); if(fsMes) fsMes.textContent=el.tituloMes.textContent;
+  const svgIcon=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>`;
+  el.btnFS.innerHTML = isFs ? svgIcon+'Sair' : svgIcon+'Tela cheia';
+  setTimeout(()=>Object.values(charts).forEach(c=>c?.resize()),220);
+}
+el.btnFS.addEventListener('click',()=>{ if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{}); else document.exitFullscreen?.().catch(()=>{}); });
+$('btnExitFs')?.addEventListener('click',()=>document.exitFullscreen?.().catch(()=>{}));
+document.addEventListener('fullscreenchange',()=>applyFsClass(!!document.fullscreenElement));
+
+/* ══════════════════════════════════════
+   VISÃO GERAL — fetch & render
+══════════════════════════════════════ */
+function buildUrl(name){ return `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(name)}`; }
+async function fetchSheet(name){
+  const r=await fetch(buildUrl(name),{cache:'no-store'});
+  if(!r.ok) throw new Error('Aba não acessível: '+name);
+  const txt=await r.text();
+  const m=txt.match(/google\.visualization\.Query\.setResponse\(([\s\S]*?)\);?\s*$/);
+  if(!m) throw new Error('Retorno inválido');
+  const json=JSON.parse(m[1]);
+  if(json.status==='error') throw new Error('Aba "'+name+'" não encontrada');
+  return json.table.rows||[];
+}
+function parseRows(rows){
+  const data={},text={};
+  rows.forEach(row=>{
+    if(!row.c||!row.c[0]||row.c[0].v===null||!row.c[1]) return;
+    const key=String(row.c[0].v).trim();
+    data[key]=normalizeNum(row.c[1].v);
+    text[key]=row.c[1].f!==undefined?row.c[1].f:row.c[1].v;
+  });
+  return {data,text};
+}
+
+function buildLegend(containerId,labels,data,colors){
+  const el=$(containerId); if(!el) return;
+  const total=sumArr(data);
+  el.innerHTML=labels.map((label,i)=>{
+    const v=Number(data[i]||0);
+    const p=total>0?`${((v/total)*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}%`:'0%';
+    return `<div class="legend-row">
+      <span class="legend-dot" style="background:${colors[i]};box-shadow:0 0 8px ${colors[i]}88"></span>
+      <div class="legend-info"><div class="legend-name">${label}</div><div class="legend-pct">${p} do total</div></div>
+      <strong class="legend-val">${v}</strong>
+    </div>`;
+  }).join('');
+}
+
+function destroyAll(){ Object.keys(charts).forEach(k=>{ charts[k]?.destroy(); delete charts[k]; }); }
+
+const TOOLTIP_CFG = { backgroundColor:'#080c15', titleColor:'#f0f4ff', bodyColor:'#8fa3c4', borderColor:'rgba(79,156,249,0.2)', borderWidth:1, padding:12, cornerRadius:12 };
+
+function renderCharts(d1,d2,d3){
+  destroyAll();
+  charts.c1=new Chart($('c1'),{type:'bar',data:{labels:['Desocupações','Liberados','Pendentes','Sem Danos','Cobrança'],datasets:[{data:d1,backgroundColor:['#4f9cf9','#2dd4a0','#f5b944','#a78bfa','#f26b6b'],hoverBackgroundColor:['#7bb8ff','#5eedc3','#ffd070','#c4b0fd','#f98989'],borderRadius:8,borderSkipped:false,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',layout:{padding:{top:8,right:40,bottom:4,left:4}},plugins:{legend:{display:false},tooltip:TOOLTIP_CFG,datalabels:{color:'#f0f4ff',font:{weight:'800',size:13,family:"'DM Mono',monospace"},anchor:'end',align:'right',offset:6,clamp:true,clip:false,formatter:v=>v>0?v:'',backgroundColor:'rgba(8,12,21,0.85)',borderRadius:8,padding:{top:3,right:7,bottom:3,left:7},borderColor:'rgba(255,255,255,0.08)',borderWidth:1}},scales:{x:{suggestedMax:Math.max(...d1,1)*1.22,ticks:{color:'#4a6080',font:{size:12,weight:'600',family:"'DM Mono',monospace"}},grid:{color:'rgba(255,255,255,0.04)'},border:{color:'transparent'}},y:{ticks:{color:'#8fa3c4',font:{size:13,weight:'700'}},grid:{display:false},border:{color:'transparent'}}}}});
+  const mkDonut=(cid,labels,data,colors)=>new Chart($(cid),{type:'doughnut',data:{labels,datasets:[{data,backgroundColor:colors,borderColor:'#080c15',borderWidth:3,hoverOffset:10}]},options:{responsive:true,maintainAspectRatio:false,cutout:'65%',layout:{padding:14},plugins:{legend:{display:false},tooltip:TOOLTIP_CFG,datalabels:{display:false}}}});
+  charts.c2=mkDonut('c2',LABELS_C2,d2,COLORS_C2);
+  charts.c3=mkDonut('c3',LABELS_C3,d3,COLORS_C3);
+}
+
+function renderDashboard(data,text){
+  const cobrados=data['Danos Cobrados']||0, recebidos=data['Danos Recebidos']||0;
+  const taxaText=text['Taxa de Recuperação']||(cobrados>0?`${((recebidos/cobrados)*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}%`:'0%');
+  $('val-desocupacoes').textContent=data['Desocupações']||0;
+  $('val-cobrados').textContent=money.format(cobrados);
+  $('val-recebidos').textContent=money.format(recebidos);
+  $('val-taxa').textContent=taxaText;
+  $('bdg-pendentes').textContent=data['Pendentes']||0;
+  $('bdg-semdanos').textContent=data['Sem Danos']||0;
+  $('bdg-pinturanova').textContent=data['Pintura Nova']||0;
+  $('bdg-pinturauso').textContent=data['Pintura em Uso']||0;
+  $('bdg-entregaxentrada').textContent=`${data['Entrega x Entrada']||0} d`;
+  $('bdg-entregaxvistoria').textContent=`${data['Entrega x Vistoria']||0} d`;
+  $('bdg-dispxlib').textContent=`${data['Disponível x Liberada']||0} d`;
+  const d1=[data['Desocupações']||0,data['Imóveis Liberados']||0,data['Pendentes']||0,data['Sem Danos']||0,data['Setor Cobrança']||0];
+  const d2=[data['Hauseful']||0,data['Assaz']||0,data['Rede']||0,data['Isaias']||0,data['Isenta']||0];
+  const d3=[data['Pintura Nova']||0,data['Pintura em Uso']||0,data['Entregar Pintado']||0];
+  $('total-c2').textContent='Total: '+sumArr(d2);
+  $('total-c3').textContent='Total: '+sumArr(d3);
+  buildLegend('legend-c2',LABELS_C2,d2,COLORS_C2);
+  buildLegend('legend-c3',LABELS_C3,d3,COLORS_C3);
+  renderCharts(d1,d2,d3);
+}
+
+async function loadMonth(idx){
+  const month=MONTHS[idx];
+  el.errorBox.style.display='none';
+  el.loading.style.display='flex';
+  $('tab-visao-geral').classList.remove('active');
+  setStatus('loading','Carregando '+month.label+'…');
+  el.tituloMes.textContent=month.label;
+  const fsMes=$('fsMes'); if(fsMes) fsMes.textContent=month.label;
+  try{
+    let rows;
+    try{ rows=await fetchSheet(month.sheet); }
+    catch(e){ if(month.fallbackSheet) rows=await fetchSheet(month.fallbackSheet); else throw e; }
+    const {data,text}=parseRows(rows);
+    renderDashboard(data,text);
+    el.loading.style.display='none';
+    $('tab-visao-geral').classList.add('active');
+    setStatus('ok',`${month.label} · ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`);
+  }catch(e){
+    console.error(e);
+    el.loading.style.display='none';
+    el.errorBox.style.display='block';
+    el.errorBox.innerHTML=`<strong>Não foi possível carregar "${month.label}".</strong><br>Verifique o nome da aba e se a planilha está compartilhada publicamente.`;
+    setStatus('error','Erro ao carregar dados');
+  }
+}
+
+function buildSelect(){
+  el.select.innerHTML=MONTHS.map((m,i)=>`<option value="${i}">${m.label}</option>`).join('');
+  const cur=Math.min(new Date().getMonth(),MONTHS.length-1);
+  el.select.value=cur;
+  el.select.addEventListener('change',()=>loadMonth(+el.select.value));
+  el.btnUpdate.addEventListener('click',()=>loadMonth(+el.select.value));
+  loadMonth(cur);
+}
+window.addEventListener('resize',()=>Object.values(charts).forEach(c=>c?.resize()));
+
+/* ══════════════════════════════════════
+   KPI DIRETORIA — static data + logic
+══════════════════════════════════════ */
+const TODAY_KPI = new Date(2026,5,5);
+const RAW_KPI = [
+  {cpd:"4442",   responsavel:"Anne",  andamento:"Concluído", valor:0,    entregaChave:null,    pintura:"Uso",  empresaVistoria:""},
+  {cpd:"3551",   responsavel:"Ariel", andamento:"Fase 1",    valor:230,  entregaChave:"04/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"3097",   responsavel:"Anne",  andamento:"Fase 3",    valor:2800, entregaChave:"04/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"13278B", responsavel:"Ariel", andamento:"Fase 1",    valor:180,  entregaChave:"04/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"13974B", responsavel:"Anne",  andamento:"Concluído", valor:0,    entregaChave:null,    pintura:"Uso",  empresaVistoria:""},
+  {cpd:"20594BT",responsavel:"Ariel", andamento:"Fase 1",    valor:0,    entregaChave:null,    pintura:"Nova", empresaVistoria:""},
+  {cpd:"579J",   responsavel:"Anne",  andamento:"Concluído", valor:0,    entregaChave:null,    pintura:"Uso",  empresaVistoria:""},
+  {cpd:"4299",   responsavel:"Ariel", andamento:"Fase 1",    valor:960,  entregaChave:"08/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"14682",  responsavel:"Anne",  andamento:"Fase 3",    valor:1495, entregaChave:"05/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"17234",  responsavel:"Ariel", andamento:"Concluído", valor:0,    entregaChave:"06/05", pintura:"Uso",  empresaVistoria:""},
+  {cpd:"111J",   responsavel:"Anne",  andamento:"Fase 4",    valor:788,  entregaChave:"06/05", pintura:"Uso",  empresaVistoria:""},
+  {cpd:"6530",   responsavel:"Ariel", andamento:"",          valor:0,    entregaChave:null,    pintura:"Uso",  empresaVistoria:""},
+  {cpd:"656",    responsavel:"Anne",  andamento:"Fase 4",    valor:930,  entregaChave:"08/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"14054",  responsavel:"Ariel", andamento:"Concluído", valor:0,    entregaChave:"08/05", pintura:"Uso",  empresaVistoria:""},
+  {cpd:"11554",  responsavel:"Anne",  andamento:"Seguro",    valor:2630, entregaChave:"08/05", pintura:"Uso",  empresaVistoria:""},
+  {cpd:"20632BT",responsavel:"Ariel", andamento:"Fase 1",    valor:0,    entregaChave:"08/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"440L",   responsavel:"Anne",  andamento:"Concluído", valor:0,    entregaChave:"11/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"12896",  responsavel:"Ariel", andamento:"Fase 2",    valor:0,    entregaChave:"11/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"20528BT",responsavel:"Anne",  andamento:"Concluído", valor:0,    entregaChave:null,    pintura:"Uso",  empresaVistoria:""},
+  {cpd:"11044",  responsavel:"Ariel", andamento:"Concluído", valor:0,    entregaChave:"14/05", pintura:"Uso",  empresaVistoria:""},
+  {cpd:"14282",  responsavel:"Anne",  andamento:"Fase 3",    valor:1713, entregaChave:"14/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"20360",  responsavel:"Ariel", andamento:"Fase 1",    valor:0,    entregaChave:"14/05", pintura:"Uso",  empresaVistoria:""},
+  {cpd:"12170",  responsavel:"Anne",  andamento:"Concluído", valor:0,    entregaChave:"14/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"255J",   responsavel:"Ariel", andamento:"Concluído", valor:0,    entregaChave:"14/05", pintura:"Uso",  empresaVistoria:""},
+  {cpd:"629",    responsavel:"Anne",  andamento:"Concluído", valor:0,    entregaChave:"15/05", pintura:"Uso",  empresaVistoria:""},
+  {cpd:"2331",   responsavel:"Ariel", andamento:"Fase 1",    valor:0,    entregaChave:"15/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"20189",  responsavel:"Anne",  andamento:"Concluído", valor:0,    entregaChave:"15/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"187L",   responsavel:"Ariel", andamento:"Fase 2",    valor:0,    entregaChave:"15/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"11470",  responsavel:"Anne",  andamento:"Concluído", valor:200,  entregaChave:"15/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"624J",   responsavel:"Ariel", andamento:"Fase 2",    valor:0,    entregaChave:"15/05", pintura:"Uso",  empresaVistoria:""},
+  {cpd:"465L",   responsavel:"Anne",  andamento:"Concluído", valor:1600, entregaChave:"15/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"14799",  responsavel:"Ariel", andamento:"Fase 1",    valor:0,    entregaChave:"15/05", pintura:"Uso",  empresaVistoria:""},
+  {cpd:"9767",   responsavel:"Anne",  andamento:"Concluído", valor:0,    entregaChave:"18/05", pintura:"Uso",  empresaVistoria:""},
+  {cpd:"1149",   responsavel:"Ariel", andamento:"Fase 1",    valor:0,    entregaChave:"18/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"17051",  responsavel:"Anne",  andamento:"Concluído", valor:0,    entregaChave:"18/05", pintura:"Uso",  empresaVistoria:""},
+  {cpd:"108BJL", responsavel:"Ariel", andamento:"Concluído", valor:0,    entregaChave:"20/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"297J",   responsavel:"Anne",  andamento:"Fase 3",    valor:1860, entregaChave:"20/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"10946",  responsavel:"Ariel", andamento:"",          valor:0,    entregaChave:"14/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"419L",   responsavel:"Anne",  andamento:"Fase 3",    valor:1370, entregaChave:"21/05", pintura:"Uso",  empresaVistoria:""},
+  {cpd:"11065",  responsavel:"Ariel", andamento:"Fase 1",    valor:0,    entregaChave:"22/05", pintura:"Uso",  empresaVistoria:""},
+  {cpd:"11346",  responsavel:"Anne",  andamento:"Concluído", valor:665,  entregaChave:"22/05", pintura:"Uso",  empresaVistoria:""},
+  {cpd:"14L",    responsavel:"Ariel", andamento:"Fase 1",    valor:0,    entregaChave:"22/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"13448B", responsavel:"Anne",  andamento:"Fase 2",    valor:2838, entregaChave:"26/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"14885",  responsavel:"Ariel", andamento:"Fase 1",    valor:0,    entregaChave:"26/05", pintura:"Uso",  empresaVistoria:""},
+  {cpd:"13820",  responsavel:"Anne",  andamento:"Concluído", valor:0,    entregaChave:null,    pintura:"Uso",  empresaVistoria:""},
+  {cpd:"14356",  responsavel:"Ariel", andamento:"Fase 1",    valor:1220, entregaChave:"26/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"4057",   responsavel:"Anne",  andamento:"Fase 1",    valor:0,    entregaChave:"27/05", pintura:"Uso",  empresaVistoria:""},
+  {cpd:"10977",  responsavel:"Ariel", andamento:"Fase 1",    valor:0,    entregaChave:"27/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"395",    responsavel:"Anne",  andamento:"Concluído", valor:0,    entregaChave:"25/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"12708",  responsavel:"Ariel", andamento:"Fase 1",    valor:0,    entregaChave:"28/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"14633",  responsavel:"Anne",  andamento:"Fase 1",    valor:0,    entregaChave:"29/05", pintura:"Uso",  empresaVistoria:""},
+  {cpd:"1800",   responsavel:"Ariel", andamento:"",          valor:0,    entregaChave:null,    pintura:"Nova", empresaVistoria:""},
+  {cpd:"3042",   responsavel:"Anne",  andamento:"Fase 1",    valor:0,    entregaChave:"29/05", pintura:"Uso",  empresaVistoria:""},
+  {cpd:"12661",  responsavel:"Ariel", andamento:"",          valor:0,    entregaChave:null,    pintura:"Uso",  empresaVistoria:""},
+  {cpd:"14807",  responsavel:"Anne",  andamento:"Fase 1",    valor:0,    entregaChave:"26/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"11415",  responsavel:"Ariel", andamento:"",          valor:0,    entregaChave:null,    pintura:"Nova", empresaVistoria:""},
+  {cpd:"14692",  responsavel:"Anne",  andamento:"Fase 1",    valor:0,    entregaChave:"29/05", pintura:"Nova", empresaVistoria:""},
+  {cpd:"20297",  responsavel:"Ariel", andamento:"",          valor:0,    entregaChave:null,    pintura:"Uso",  empresaVistoria:""},
+  {cpd:"20046",  responsavel:"Anne",  andamento:"Fase 1",    valor:0,    entregaChave:"29/05", pintura:"Nova", empresaVistoria:""},
+];
+
+function parseDateBR(s){ if(!s) return null; const[d,m]=s.split('/').map(Number); return (!d||!m)?null:new Date(2026,m-1,d); }
+function diasDesde(s){ const d=parseDateBR(s); if(!d) return 0; return Math.max(0,Math.floor((TODAY_KPI-d)/86400000)); }
+function normPintura(v){ const x=(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); if(!x) return 'Nova'; if(x.includes('uso')) return 'em uso'; if(x.includes('nova')||x==='novo') return 'nova'; if(x.includes('entregar')) return 'Entregar pintado'; return v; }
+function normEmpresa(v){ const x=(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); if(!x) return ''; if(x.includes('hause')) return 'Hauseful'; if(x.includes('assaz')) return 'Assaz'; if(x.includes('rede')) return 'Rede'; if(x.includes('isaias')) return 'Isaias'; if(x.includes('isenta')) return 'Isenta'; return v; }
+function computeStatus(a){ const t=(a||'').trim(); if(['Fase 1','Fase 2','Fase 3','Fase 4'].includes(t)) return 'EM_ANDAMENTO'; if(['Seguro','Cobrança','Cartão','Concluído'].includes(t)) return 'CONCLUIDO'; return 'PENDENTE'; }
+function displayAnd(a){ const t=(a||'').trim(); if(['Fase 1','Fase 2','Fase 3','Fase 4'].includes(t)) return 'Andamento'; if(!t) return 'Apuração Pendente'; return t; }
+
+const KPI_DATA = RAW_KPI.map(r=>({
+  ...r,
+  andamentoExibido: displayAnd(r.andamento),
+  tipoPintura: 'Pintura '+normPintura(r.pintura),
+  empresaVistoria: normEmpresa(r.empresaVistoria),
+  enderecoImovel: r.enderecoImovel||'',
+  diasAtraso: diasDesde(r.entregaChave),
+  status: computeStatus(r.andamento),
+}));
+// fix label Pintura Entregar pintado
+KPI_DATA.forEach(r=>{ if(r.tipoPintura==='Pintura Entregar pintado') r.tipoPintura='Entregar pintado'; });
+
+const KPI_TOTAL = KPI_DATA.length;
+const kpiApurados = KPI_DATA.filter(r=>r.status==='CONCLUIDO'||r.status==='EM_ANDAMENTO').length;
+const kpiPendentes= KPI_DATA.filter(r=>r.status==='PENDENTE').length;
+const kpiAndamento= KPI_DATA.filter(r=>r.status==='EM_ANDAMENTO').length;
+const kpiCobrado  = KPI_DATA.reduce((s,r)=>s+r.valor,0);
+const kpiRecebido = KPI_DATA.filter(r=>['Concluído','Seguro'].includes(r.andamento)&&r.valor>0).reduce((s,r)=>s+r.valor,0);
+const taxaRec     = kpiCobrado>0?Math.round(kpiRecebido/kpiCobrado*100):0;
+
+// render KPI cards
+(function(){
+  const row=$('kpi-dir-row');
+  const cards=[
+    {icon:'📋',color:'blue',  label:'Total CPDs',        value:KPI_TOTAL,    note:'Maio 2026'},
+    {icon:'✅',color:'green', label:'Apurados',           value:kpiApurados,  note:`${Math.round(kpiApurados/KPI_TOTAL*100)}% do total`},
+    {icon:'⏳',color:'amber', label:'Apuração Pendente',  value:kpiPendentes, note:`${Math.round(kpiPendentes/KPI_TOTAL*100)}% do total`},
+    {icon:'🔄',color:'violet',label:'Em Andamento',       value:kpiAndamento, note:`${Math.round(kpiAndamento/KPI_TOTAL*100)}% do total`},
+    {icon:'💰',color:'amber', label:'Valor Cobrado',      value:money.format(kpiCobrado),  note:'Total no período', raw:true},
+    {icon:'💳',color:'teal',  label:'Taxa de Recuperação',value:taxaRec+'%',  note:'Recebido / Cobrado', raw:true},
+  ];
+  row.innerHTML=cards.map((c,i)=>`
+    <div class="kpi-card" style="animation-delay:${i*0.05}s">
+      <div class="kpi-icon ${c.color}">${c.icon}</div>
+      <div class="kpi-label">${c.label}</div>
+      <div class="kpi-value ${c.color}">${c.value}</div>
+      <div class="kpi-note">${c.note}</div>
+    </div>`).join('');
+})();
+
+// donut chart (SVG)
+(function(){
+  const byAnd={};
+  KPI_DATA.forEach(r=>{ byAnd[r.andamentoExibido]=(byAnd[r.andamentoExibido]||0)+1; });
+  const order=['Andamento','Apuração Pendente','Concluído','Seguro','Cobrança'];
+  const colors={'Andamento':'#4f9cf9','Apuração Pendente':'#f5b944','Concluído':'#2dd4a0','Seguro':'#2dd4bf','Cobrança':'#f26b6b','Cartão':'#a78bfa'};
+  const data=[...order.map(s=>({s,n:byAnd[s]||0})),...Object.entries(byAnd).filter(([s])=>!order.includes(s)).map(([s,n])=>({s,n}))].filter(d=>d.n>0);
+  const total=data.reduce((a,b)=>a+b.n,0);
+  $('dir-donut-val').textContent=total;
+  $('dir-donut-total').textContent='Total: '+total;
+  const R=60,circ=2*Math.PI*R; let off=0;
+  const g=$('dir-donut-arcs');
+  data.forEach(d=>{
+    const len=d.n/total*circ;
+    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',80);c.setAttribute('cy',80);c.setAttribute('r',R);
+    c.setAttribute('fill','none'); c.setAttribute('stroke',colors[d.s]||'#555');
+    c.setAttribute('stroke-width','26');
+    c.setAttribute('stroke-dasharray',`${len} ${circ-len}`);
+    c.setAttribute('stroke-dashoffset',-off);
+    g.appendChild(c); off+=len;
+  });
+  const leg=$('dir-donut-legend');
+  leg.innerHTML=data.map(d=>{
+    const p=Math.round(d.n/total*100);
+    return `<div class="legend-row">
+      <span class="legend-dot" style="background:${colors[d.s]||'#555'};box-shadow:0 0 8px ${colors[d.s]||'#555'}88"></span>
+      <div class="legend-info"><div class="legend-name">${d.s}</div><div class="legend-pct">${p}% do total</div></div>
+      <strong class="legend-val">${d.n}</strong>
+    </div>`;
+  }).join('');
+})();
+
+// col chart (pintura)
+(function(){
+  const byP={};
+  KPI_DATA.forEach(r=>{ byP[r.tipoPintura]=(byP[r.tipoPintura]||0)+1; });
+  const order=['Pintura Nova','Pintura em uso','Entregar pintado'];
+  // normalize keys
+  const normalized={};
+  Object.entries(byP).forEach(([k,v])=>{
+    const kl=k.toLowerCase();
+    if(kl.includes('nova')) normalized['Pintura Nova']=(normalized['Pintura Nova']||0)+v;
+    else if(kl.includes('uso')) normalized['Pintura em uso']=(normalized['Pintura em uso']||0)+v;
+    else if(kl.includes('entregar')) normalized['Entregar pintado']=(normalized['Entregar pintado']||0)+v;
+    else normalized[k]=(normalized[k]||0)+v;
+  });
+  const data=order.map(t=>({t,n:normalized[t]||0}));
+  const mx=Math.max(...data.map(d=>d.n),1);
+  const colors={'Pintura Nova':'#4f9cf9','Pintura em uso':'#a78bfa','Entregar pintado':'#2dd4a0'};
+  const cc=$('dir-col-chart');
+  cc.innerHTML=data.map(d=>`
+    <div class="col-item">
+      <div class="col-val">${d.n}</div>
+      <div class="col-bar" style="background:${colors[d.t]||'#555'};height:${Math.max(d.n/mx*180,8)}px"></div>
+      <div class="col-lbl">${d.t.replace('Pintura ','')}</div>
+    </div>`).join('');
+})();
+
+// hbar (empresa vistoria) — will be updated after sheet load
+function renderHbar(data){
+  const order=['Hauseful','Assaz','Rede','Isaias','Isenta'];
+  const cols=['#4f9cf9','#a78bfa','#2dd4a0','#f5b944','#f26b6b','#ff7b3a'];
+  const entries=[...order.map((n,i)=>[n,data[n]||0,cols[i]]),...Object.entries(data).filter(([n])=>!order.includes(n)&&n).map(([n,v],i)=>[n,v,cols[order.length+i]||'#555'])].filter(([,v])=>v>0||order.includes(arguments[0]));
+  const all=[...order.map((n,i)=>[n,data[n]||0,cols[i]]),...Object.entries(data).filter(([n])=>!order.includes(n)&&n&&n!=='').map(([n,v],i)=>[n,v,cols[5+i]||'#555'])];
+  const mx=Math.max(...all.map(([,v])=>v),1);
+  $('dir-hbar-list').innerHTML=all.map(([name,cnt,col])=>{
+    const pct=Math.round(cnt/KPI_TOTAL*100);
+    return `<div class="hbar-row">
+      <div class="hbar-header"><span class="hbar-name">${name}</span><span class="hbar-meta">${cnt} (${pct}%)</span></div>
+      <div class="hbar-track"><div class="hbar-fill" style="width:${cnt/mx*100}%;background:${col}"></div></div>
+    </div>`;
+  }).join('');
+}
+renderHbar({'Hauseful':0,'Assaz':0,'Rede':0,'Isaias':0,'Isenta':0});
+
+// table
+let dirFilter='all', dirSortCol='cpd', dirSortDir=1, dirSearch='';
+function stageColor(a){ const m={'Concluído':'#2dd4a0','Andamento':'#4f9cf9','Apuração Pendente':'#f5b944','Seguro':'#2dd4bf','Cobrança':'#f26b6b','Cartão':'#a78bfa'}; return m[a]||'#6b7898'; }
+function renderDirTable(){
+  let rows=KPI_DATA.filter(r=>dirFilter==='all'||r.status===dirFilter);
+  if(dirSearch){ const q=dirSearch.toLowerCase(); rows=rows.filter(r=>r.cpd.toLowerCase().includes(q)||(r.enderecoImovel||'').toLowerCase().includes(q)||r.responsavel.toLowerCase().includes(q)||(r.andamentoExibido||'').toLowerCase().includes(q)); }
+  rows.sort((a,b)=>{ let va=a[dirSortCol],vb=b[dirSortCol]; if(typeof va==='string')va=va.toLowerCase(); if(typeof vb==='string')vb=vb.toLowerCase(); return va<vb?-dirSortDir:va>vb?dirSortDir:0; });
+  $('dirCount').textContent=`${rows.length} registro${rows.length!==1?'s':''} exibido${rows.length!==1?'s':''}`;
+  const tbody=$('dirTbody'); tbody.innerHTML='';
+  if(!rows.length){ tbody.innerHTML='<tr><td colspan="9" style="text-align:center;padding:28px;color:var(--text-muted);font-size:13px;">Nenhum registro encontrado</td></tr>'; return; }
+  rows.forEach(r=>{
+    const sc=stageColor(r.andamentoExibido);
+    const da=r.diasAtraso;
+    const daColor=da>20?'var(--red)':da>0?'var(--amber)':'var(--text-muted)';
+    let stHtml='';
+    if(r.status==='EM_ANDAMENTO') stHtml=`<span class="status-pill2" style="background:rgba(79,156,249,0.12);color:#4f9cf9;border:1px solid rgba(79,156,249,0.28)">EM ANDAMENTO</span>`;
+    else if(r.status==='CONCLUIDO') stHtml=`<span class="status-pill2" style="background:rgba(45,212,160,0.12);color:#2dd4a0;border:1px solid rgba(45,212,160,0.28)">CONCLUÍDO</span>`;
+    else stHtml=`<span class="status-pill2" style="background:rgba(245,185,68,0.12);color:#f5b944;border:1px solid rgba(245,185,68,0.28)">PENDENTE</span>`;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td>${r.status==='EM_ANDAMENTO'?'🔄':r.status==='CONCLUIDO'?'✅':'⏳'}</td>
+      <td style="font-family:var(--mono);font-weight:700;color:var(--accent)">${r.cpd}</td>
+      <td style="color:var(--text-secondary);font-size:11px;max-width:280px;white-space:normal;line-height:1.35">${r.enderecoImovel||'—'}</td>
+      <td style="font-weight:600">${r.responsavel}</td>
+      <td><span class="stage-pill" style="background:${sc}22;color:${sc};border:1px solid ${sc}44">${r.andamentoExibido||'—'}</span></td>
+      <td style="font-family:var(--mono);font-size:11px;color:var(--text-secondary)">${r.entregaChave||'—'}</td>
+      <td style="font-family:var(--mono);font-weight:700;color:${daColor}">${da>0?da:'—'}</td>
+      <td style="font-family:var(--mono);font-weight:700;color:${r.valor>0?'var(--green)':'var(--text-muted)'}">${money.format(r.valor)}</td>
+      <td>${stHtml}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+document.querySelectorAll('[data-filter2]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('[data-filter2]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active'); dirFilter=btn.dataset.filter2; renderDirTable();
+  });
+});
+$('dirSearch').addEventListener('input',e=>{ dirSearch=e.target.value; renderDirTable(); });
+document.querySelectorAll('#dirTable thead th[data-dc]').forEach(th=>{
+  th.addEventListener('click',()=>{
+    const col=th.dataset.dc;
+    if(dirSortCol===col) dirSortDir*=-1; else{ dirSortCol=col; dirSortDir=1; }
+    document.querySelectorAll('#dirTable thead th').forEach(t=>{ t.classList.remove('sorted'); const a=t.querySelector('.sort-arr'); if(a) a.textContent='↓'; });
+    th.classList.add('sorted'); const arr=th.querySelector('.sort-arr'); if(arr) arr.textContent=dirSortDir===1?'↑':'↓';
+    renderDirTable();
+  });
+});
+renderDirTable();
+
+// Try to enrich empresa vistoria from sheet
+(async function(){
+  try{
+    const resp=await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(KPI_SHEET)}&headers=1`,{cache:'no-store'});
+    const txt=await resp.text();
+    const jsonText=txt.substring(txt.indexOf('{'),txt.lastIndexOf('}')+1);
+    const gviz=JSON.parse(jsonText);
+    const rows=(gviz.table.rows||[]).map(r=>(r.c||[]).map(c=>c?String(c.f??c.v??''):''));
+    const isHeader=r=>r.map(v=>v.toLowerCase()).join('|').includes('cpd');
+    const cleanRows=rows.filter(r=>r.some(v=>v.trim())&&!isHeader(r));
+    const byCpd=new Map();
+    cleanRows.forEach((row,i)=>{ const cpd=String(row[0]||'').trim().replace(/\.0$/,''); if(cpd) byCpd.set(cpd,row); });
+    const byEmpresa={};
+    KPI_DATA.forEach((item,i)=>{
+      const row=byCpd.get(String(item.cpd).trim())||cleanRows[i];
+      if(!row) return;
+      const emp=String(row[28]||'').trim();
+      const addr=String(row[31]||'').trim();
+      if(emp) item.empresaVistoria=normEmpresa(emp);
+      if(addr) item.enderecoImovel=addr;
+    });
+    KPI_DATA.forEach(r=>{ const k=r.empresaVistoria; if(k) byEmpresa[k]=(byEmpresa[k]||0)+1; });
+    renderHbar(byEmpresa);
+    renderDirTable();
+  }catch(e){ console.warn('KPI sheet enrich failed:',e); }
+})();
+
+/* ── boot ── */
+buildSelect();
+
+/* ══════════════════════════════════════
+   KPI RESPONSÁVEIS — render
+══════════════════════════════════════ */
+(function renderKpiResponsaveis(){
+  const ANNE_COLOR  = '#4f9cf9';
+  const ARIEL_COLOR = '#2dd4a0';
+
+  const anne  = KPI_DATA.filter(r => r.responsavel === 'Anne');
+  const ariel = KPI_DATA.filter(r => r.responsavel === 'Ariel');
+
+  function stats(rows) {
+    const total      = rows.length;
+    const concluidos = rows.filter(r => r.status === 'CONCLUIDO').length;
+    const andamento  = rows.filter(r => r.status === 'EM_ANDAMENTO').length;
+    const pendentes  = rows.filter(r => r.status === 'PENDENTE').length;
+    const cobrado    = rows.reduce((s, r) => s + r.valor, 0);
+    const taxaApur   = total > 0 ? Math.round((concluidos + andamento) / total * 100) : 0;
+
+    // By stage
+    const byStage = {};
+    rows.forEach(r => { byStage[r.andamentoExibido] = (byStage[r.andamentoExibido] || 0) + 1; });
+
+    // By pintura
+    const byPintura = {};
+    rows.forEach(r => {
+      const k = r.tipoPintura || 'Não informado';
+      byPintura[k] = (byPintura[k] || 0) + 1;
+    });
+
+    return { total, concluidos, andamento, pendentes, cobrado, taxaApur, byStage, byPintura };
+  }
+
+  const sAnne  = stats(anne);
+  const sAriel = stats(ariel);
+  const totalGeral = KPI_DATA.length;
+
+  // ── Top summary KPI row ──
+  const summaryCards = [
+    { icon:'👥', color:'blue',   label:'Total de CPDs',      value: totalGeral,    note:'Maio 2026' },
+    { icon:'👩', color:'blue',   label:'CPDs · Anne',         value: sAnne.total,   note:`${Math.round(sAnne.total/totalGeral*100)}% do total` },
+    { icon:'👨', color:'green',  label:'CPDs · Ariel',        value: sAriel.total,  note:`${Math.round(sAriel.total/totalGeral*100)}% do total` },
+    { icon:'💰', color:'amber',  label:'Valor Total Cobrado',  value: money.format(sAnne.cobrado + sAriel.cobrado), note:'Soma dos dois responsáveis', raw:true },
+  ];
+  const rowEl = $('resp-kpi-row');
+  if (rowEl) {
+    rowEl.innerHTML = summaryCards.map((c, i) => `
+      <div class="kpi-card" style="animation-delay:${i*0.05}s">
+        <div class="kpi-icon ${c.color}">${c.icon}</div>
+        <div class="kpi-label">${c.label}</div>
+        <div class="kpi-value ${c.color}">${c.value}</div>
+        <div class="kpi-note">${c.note}</div>
+      </div>`).join('');
+  }
+
+  // ── Individual cards ──
+  const stageColors = {
+    'Andamento':         '#4f9cf9',
+    'Apuração Pendente': '#f5b944',
+    'Concluído':         '#2dd4a0',
+    'Seguro':            '#2dd4bf',
+    'Cobrança':          '#f26b6b',
+    'Cartão':            '#a78bfa',
+  };
+  const stageOrder = ['Andamento', 'Concluído', 'Apuração Pendente', 'Seguro', 'Cobrança', 'Cartão'];
+
+  function buildPersonCard(name, s, rows, accent, emoji) {
+    const kpiCells = [
+      { lbl:'CPDs',          val: s.total,            note:'Total atribuído',          color: accent },
+      { lbl:'Concluídos',    val: s.concluidos,        note:`${Math.round(s.concluidos/Math.max(s.total,1)*100)}% dos seus CPDs`, color: '#2dd4a0' },
+      { lbl:'Em Andamento',  val: s.andamento,         note:`${Math.round(s.andamento/Math.max(s.total,1)*100)}% dos seus CPDs`,  color: '#4f9cf9' },
+      { lbl:'Pendentes',     val: s.pendentes,         note:`${Math.round(s.pendentes/Math.max(s.total,1)*100)}% dos seus CPDs`,  color: '#f5b944' },
+      { lbl:'Valor Cobrado', val: money.format(s.cobrado), note:'No período',           color: '#a78bfa', raw:true },
+      { lbl:'Taxa Apuração', val: s.taxaApur + '%',    note:'Concluído + Andamento',    color: '#2dd4bf', raw:true },
+    ];
+
+    // Stages
+    const sortedStages = [
+      ...stageOrder.map(s2 => [s2, s.byStage[s2] || 0]),
+      ...Object.entries(s.byStage).filter(([k]) => !stageOrder.includes(k))
+    ].filter(([, v]) => v > 0);
+
+    const stageRows = sortedStages.map(([stageName, cnt]) => {
+      const pct = Math.round(cnt / s.total * 100);
+      const col = stageColors[stageName] || '#6b7898';
+      return `<div class="resp-stage-row">
+        <span class="resp-stage-dot" style="background:${col};box-shadow:0 0 7px ${col}88"></span>
+        <span class="resp-stage-name">${stageName}</span>
+        <div class="resp-progress-bar"><div class="resp-progress-fill" style="width:${pct}%;background:${col}"></div></div>
+        <span class="resp-stage-count">${cnt}</span>
+        <span class="resp-stage-pct">${pct}%</span>
+      </div>`;
+    }).join('');
+
+    // Pintura breakdown
+    const pinturaOrder = ['Pintura nova', 'Pintura em uso', 'Entregar pintado'];
+    const pintColors   = { 'Pintura nova':'#4f9cf9', 'Pintura em uso':'#a78bfa', 'Entregar pintado':'#2dd4a0' };
+    const pinturaRows = pinturaOrder.map(tipo => {
+      const cnt = s.byPintura[tipo] || 0;
+      if (cnt === 0) return '';
+      const pct = Math.round(cnt / s.total * 100);
+      const col = pintColors[tipo] || '#6b7898';
+      return `<div class="resp-valor-row">
+        <span class="resp-valor-lbl" style="display:flex;align-items:center;gap:7px;">
+          <span style="width:8px;height:8px;border-radius:50%;background:${col};display:inline-block;flex-shrink:0;"></span>
+          ${tipo}
+        </span>
+        <span class="resp-valor-val" style="color:${col}">${cnt} <span style="font-size:10px;color:var(--text-muted);font-weight:600">(${pct}%)</span></span>
+      </div>`;
+    }).filter(Boolean).join('');
+
+    return `
+    <div class="resp-card" style="--resp-accent:${accent};">
+      <div class="resp-header">
+        <div class="resp-avatar" style="background:${accent}18;border-color:${accent}30;">${emoji}</div>
+        <div class="resp-info">
+          <div class="resp-name" style="color:${accent}">${name}</div>
+          <div class="resp-role">Analista de Apuração de Danos</div>
+        </div>
+        <div class="resp-total-badge" style="color:${accent};border-color:${accent}30;background:${accent}10;">${s.total} CPDs</div>
+      </div>
+
+      <div class="resp-kpi-grid">
+        ${kpiCells.map(c => `
+          <div class="resp-kpi-cell">
+            <div class="resp-kpi-lbl">${c.lbl}</div>
+            <div class="resp-kpi-val" style="color:${c.color}">${c.val}</div>
+            <div class="resp-kpi-note">${c.note}</div>
+          </div>`).join('')}
+      </div>
+
+      <div class="resp-body">
+        <div>
+          <div class="resp-section-title">Etapas em que está</div>
+          <div class="resp-stages-list">${stageRows}</div>
+        </div>
+        <div>
+          <div class="resp-section-title">Tipo de Pintura</div>
+          ${pinturaRows || '<div class="resp-valor-row"><span class="resp-valor-lbl">Sem dados de pintura</span></div>'}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  const splitEl = $('resp-split-cards');
+  if (splitEl) {
+    splitEl.innerHTML =
+      buildPersonCard('Anne',  sAnne,  anne,  ANNE_COLOR,  '👩') +
+      buildPersonCard('Ariel', sAriel, ariel, ARIEL_COLOR, '👨');
+  }
+
+  // ── Comparison bars ──
+  const compareMetrics = [
+    { label:'Total de CPDs',      aVal: sAnne.total,      bVal: sAriel.total,      fmt: v => v },
+    { label:'Concluídos',         aVal: sAnne.concluidos, bVal: sAriel.concluidos, fmt: v => v },
+    { label:'Em Andamento',       aVal: sAnne.andamento,  bVal: sAriel.andamento,  fmt: v => v },
+    { label:'Pend. Apuração',     aVal: sAnne.pendentes,  bVal: sAriel.pendentes,  fmt: v => v },
+    { label:'Valor Cobrado (R$)', aVal: sAnne.cobrado,    bVal: sAriel.cobrado,    fmt: v => money.format(v) },
+    { label:'Taxa de Apuração',   aVal: sAnne.taxaApur,   bVal: sAriel.taxaApur,   fmt: v => v + '%' },
+  ];
+
+  const compareBody = $('resp-compare-body');
+  if (compareBody) {
+    compareBody.innerHTML = compareMetrics.map(m => {
+      const sum = m.aVal + m.bVal || 1;
+      const aPct = Math.round(m.aVal / sum * 100);
+      const bPct = 100 - aPct;
+      return `<div class="resp-cmp-row">
+        <div class="resp-cmp-header">
+          <span class="resp-cmp-label">${m.label}</span>
+          <div class="resp-cmp-vals">
+            <span style="color:${ANNE_COLOR}">Anne: ${m.fmt(m.aVal)}</span>
+            <span>·</span>
+            <span style="color:${ARIEL_COLOR}">Ariel: ${m.fmt(m.bVal)}</span>
+          </div>
+        </div>
+        <div class="resp-cmp-track">
+          <div class="resp-cmp-seg" style="width:${aPct}%;background:${ANNE_COLOR};opacity:.85"></div>
+          <div class="resp-cmp-seg" style="width:${bPct}%;background:${ARIEL_COLOR};opacity:.85"></div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+})();
+</script>
+</body>
+</html>
